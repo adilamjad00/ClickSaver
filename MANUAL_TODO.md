@@ -23,14 +23,14 @@ Descoped by the owner December 13. The [tester kit](Docs/TESTER_KIT.md) stays fo
 ## Website · Owner steps
 
 - [x] Look at the site locally: `npm --prefix web run dev`, then open `http://127.0.0.1:5180/`.
-- [x] Deploy to Vercel. Done December 13 at the owner's request: project `clicksaver`, production <https://clicksaver-theta.vercel.app>, deployed from `web/` with the Vercel CLI. The project is not connected to GitHub, so pushes don't redeploy; run `vercel deploy --prod` in `web/` after each release, or connect the repo in the Vercel dashboard with Root Directory `web`.
+- [x] Deploy to Vercel. Done December 13 at the owner's request: project `clicksaver`, production <https://clicksaver-theta.vercel.app>, deployed from `web/` with the Vercel CLI. The project is not connected to GitHub, so pushes don't redeploy; run `vercel deploy --prod` in `web/` after each release, or connect the repo in the Vercel dashboard with Root Directory `web`. Later on December 13 the owner replaced that project with `clicksaver123xyz`, connected to GitHub `main` with Root Directory `web`, so a push to `main` now deploys. The old address returns `DEPLOYMENT_NOT_FOUND`. The site is now <https://clicksaver123xyz.vercel.app>.
 - [x] On the live URL, press **Download**, check the file's SHA-256 matches the hash on the page (`Get-FileHash .\clicksaver-0.3.0.zip`), and install it with the four steps on the page.
 - [ ] Add the live URL to the Devpost submission and the demo video description.
 - [ ] Payments: nothing to do for the event. The Pro card says "Not on sale yet". See [Later](Later/2-LAUNCH-AND-GROWTH.md).
 
 ## Phase 6 · Buildathon and launch
 
-- [ ] Sign into your Devpost account and confirm student eligibility, the organizer’s current rules, and the deadline.
+- [x] Sign into your Devpost account and confirm student eligibility, the organizer’s current rules, and the deadline. Joined, as reported by the owner December 13.
 - [x] Confirm the real authorship, individual contributions, AI assistance and earlier code or asset reuse. Edit the items marked **Owner to confirm** in [Credits](Docs/CREDITS.md).
 - [ ] Load `release/clicksaver-0.3.0.zip` by following [Reviewer instructions](Docs/REVIEWER.md) in a visible Chrome window and confirm they work as written. This also covers the native Allow dialog check.
 - [x] Record the demo with the [demo script](Docs/DEMO.md).

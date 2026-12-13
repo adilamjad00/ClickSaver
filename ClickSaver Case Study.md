@@ -1,6 +1,6 @@
 # ClickSaver Case Study
 
-A Chrome extension for the Silicon Valley Buildathon 2026. Working title. Prepared by Adil Amjaz.
+A Chrome extension for the Silicon Valley Buildathon 2026. Working title. Prepared by Adil Amjad.
 
 ## 1. One Line Summary
 

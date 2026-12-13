@@ -1,0 +1,9 @@
+Every day, you click through the same report. Same filters. Same clicks.
+ClickSaver notices. Do something three times, and it offers to save it. No record button.
+Next time, it's one click. If a step changes, like which queue, it asks you first.
+Five steps, done in under a second.
+If a site renames a button, it stops instead of guessing. Point at the new one, and it's fixed for good.
+And it never presses Send, Pay, or Delete. That click stays yours.
+What you type is never saved. No account. No server. No tracking.
+Forty automated tests, all passing. Built by Adil Amjad, with Claude.
+ClickSaver. Do it three times. Then never again.

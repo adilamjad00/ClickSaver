@@ -52,7 +52,7 @@ kbd {
 
 /* Buttons */
 .btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; white-space: nowrap;
   min-height: 44px; padding: 0 20px;
   border: 1px solid transparent; border-radius: 999px;
   font: 600 15px/1 var(--body); letter-spacing: -.01em; text-decoration: none; cursor: pointer;
@@ -81,7 +81,7 @@ kbd {
   transition: width .5s var(--ease), background .3s, border-color .3s, box-shadow .4s var(--ease);
 }
 .nav.scrolled .nav-inner {
-  width: min(760px, 100% - 32px);
+  width: min(840px, 100% - 32px);
   background: rgba(255, 255, 255, .82);
   border-color: rgba(17, 19, 17, .08);
   box-shadow: 0 12px 32px -16px rgba(17, 19, 17, .35);
@@ -91,7 +91,7 @@ kbd {
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 700 17px/1 var(--display); letter-spacing: -.02em; }
 .mark { width: 28px; height: 28px; }
 .nav-links { display: flex; gap: 4px; }
-.nav-links a { padding: 8px 12px; border-radius: 999px; font-size: 14px; font-weight: 500; color: var(--text-2); text-decoration: none; transition: color .2s, background .2s; }
+.nav-links a { white-space: nowrap; padding: 8px 12px; border-radius: 999px; font-size: 14px; font-weight: 500; color: var(--text-2); text-decoration: none; transition: color .2s, background .2s; }
 .nav-links a:hover { color: var(--ink); background: rgba(17, 19, 17, .05); }
 
 /* Hero */
@@ -271,6 +271,9 @@ kbd {
 
 /* Sections */
 .section { padding: 130px 0 0; }
+.film { margin: 48px 0 0; }
+.film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--radius); background: var(--lime); border: 1px solid var(--line); box-shadow: 0 30px 60px -30px rgba(17, 19, 17, .35); }
+.film figcaption { margin-top: 14px; font-size: 14px; color: var(--muted); }
 .eyebrow {
   display: inline-flex; align-items: center; gap: 8px; margin: 0 0 18px;
   font: 600 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .14em; color: var(--text-2);

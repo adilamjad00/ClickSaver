@@ -76,7 +76,7 @@ Owner decision, December 13: no outside tester sessions for the Buildathon entry
 - [x] Review accessibility, error states, and final privacy and recovery acceptance checks.
 - [x] Freeze a versioned ZIP and verify clean-profile installation.
 - [x] Prepare reviewer instructions, contribution and reuse disclosures, and the demo. Instructions, the credits draft and the demo script are ready. Marked done by the owner December 13, covering the owner confirmation and the recording.
-- [ ] Verify Devpost requirements, eligibility, cutoff, and link visibility.
+- [x] Verify Devpost requirements, eligibility, cutoff, and link visibility. Requirements, cutoff and judging checked December 13 (see [Buildathon](Docs/BUILDATHON.md)); GitHub and the website are public. The owner reports joining the hackathon on December 13.
 - [ ] Submit after owner authorization and record the receipt and Lahore timestamp.
 
 Evidence · December 13, release candidate `0.2.0+fcf4cc52c63e`, Chrome 158.0.8127.108, Node 22.15.0. `npm run release` passed: 20 tests, packaging, then archive verification.
@@ -108,7 +108,7 @@ Owner request, December 13: make it launch-ready and free for the event. See [De
 - [x] One-page website in `web/`: animated demo, install steps, privacy ledger, pricing (Free now, Pro $9 lifetime not on sale), FAQ. Serves the release ZIP with its SHA-256. Strict CSP, no forms or analytics.
 - [x] `Later/` backlog from quick wins to advanced, plus parked ideas.
 - [x] Owner real-site check and visual review. December 13, build `0.3.0+ecfd8fccfaa9`: the owner tested it and reports it works, as reported by the owner.
-- [x] Vercel deploy, December 13 at the owner's request: <https://clicksaver-theta.vercel.app>. Checked: page 200 with no console errors; CSP, HSTS and nosniff headers present; `/downloads/clicksaver-0.3.0.zip` served as an attachment with SHA-256 `ecfd8fcc…048a`, equal to `RELEASE.json`.
+- [x] Vercel deploy, December 13 at the owner's request: <https://clicksaver-theta.vercel.app>. Checked: page 200 with no console errors; CSP, HSTS and nosniff headers present; `/downloads/clicksaver-0.3.0.zip` served as an attachment with SHA-256 `ecfd8fcc…048a`, equal to `RELEASE.json`. Later that day the owner replaced the project with `clicksaver123xyz`, connected to GitHub `main`. The old address now returns `DEPLOYMENT_NOT_FOUND`, and every link in the repo and the video points to <https://clicksaver123xyz.vercel.app>.
 - [x] Source pushed to <https://github.com/adilamjad00/ClickSaver>, branch `main`.
 
 Evidence · December 13, `0.3.0+ecfd8fccfaa9`, Chrome 158.0.8127.108, Node 22.15.0. `npm run release` passed: 40 tests in `npm test`, packaging, the clean-profile archive check, then the website build and its 2 checks. `npm run test:live` passed 3 of 3 in a visible Chrome window. (The first freeze, `0.3.0+1ee0c1df63eb`, was replaced after the live test led to clearer shortcut names.)
@@ -133,3 +133,10 @@ Evidence · December 13, `0.3.0+ecfd8fccfaa9`, Chrome 158.0.8127.108, Node 22.15
 Coverage limits · `npm test` evidence is on the local synthetic fixture. The live test covers two public practice sites without logins; sites behind a login, iframes and complex apps are untested. The live test pre-authorizes the host in Chrome settings, so Chrome's own Allow dialog is still the owner's check. Checkbox and radio capture are covered by unit validation, not a browser test. Repair is covered for a missing control; repairing an ambiguous one is not automated. The website was checked in the in-app browser only, not on Vercel. No outside users have tried 0.3.0.
 
 For each verified result record date in Lahore, build ID, acceptance ID, reproduction, actual result, and the evidence path. Keep research entries anonymized.
+
+## Demo video (December 13, 2026)
+
+- `video/ClickSaver-demo.mp4`: 60 s, 1920×1080, H.264 and AAC, −14 LUFS. Every product shot is the real 0.3.0 build in Chrome on the synthetic reporting site, recorded by `video/capture/capture.mjs`. The recorded run ended `completed 5/5`, the repair run `completed` after one pointed fix, and the handoff run `handoff` with `sendCount 0`.
+- The source is in `video/film` (HyperFrames): 11 scenes, the CC BY music bed "Happy Beats / Business Moves Vol. 10" by Sascha Ende, a Kokoro narration, and sound effects on the clicks and cuts. `hyperframes check` passes with 0 errors. The remaining warnings are on the terminal lines, which work as texture.
+- The website shows the film in a "Watch it work" section after the stats. The file is served from `web/public/video/` with a poster frame and `preload="none"`. Checked on the dev server at 1280 and 375 px wide: it loads as 60 s at 1920×1080, and nothing scrolls sideways.
+- Not checked by ear. The mix was measured (sound present for the whole film, −14 LUFS), not heard. The owner should listen before uploading.

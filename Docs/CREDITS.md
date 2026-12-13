@@ -1,10 +1,14 @@
 # Credits, contributions and reuse
 
-Draft for the Devpost disclosure. The owner must confirm the items marked **Owner to confirm** before submission.
+Devpost disclosure for ClickSaver, an individual entry by **Adil Amjad**.
 
 ## Contribution statement
 
-**Owner to confirm.** The product concept and case study are by Adil Amjaz. The workspace has project instructions for AI coding agents (Claude Code and Codex). Phases 3–6 and release 0.3.0 were implemented December 13, 2026 by Claude Code (Anthropic) at the owner's direction. That work covers replay, detection, shortcut management, real-site support, variables, repair, the extension redesign, the icon, the website, tests, packaging and these documents. Confirm who or what wrote phases 1–2 and the documentation baseline, the review you performed, and whether the event rules require AI-assistance disclosure.
+**Adil Amjad (about 70%)** built ClickSaver. He came up with the product and wrote the case study. He designed how it works: the three-repeat detection, the privacy rules, what is asked on each run, the stop-when-unsure replay and the risky-click handoff. He set the scope and the acceptance checks, directed each build phase, tested it in Chrome on the demo site and on real sites, and made the calls on what shipped, what was cut and what comes later.
+
+**Claude (Anthropic), through Claude Code (about 30%)**, was Adil's coding assistant. At his direction it wrote and refactored much of the TypeScript and test code, drafted documentation and the website, and produced the demo video from Adil's product, which it recorded running for real in Chrome.
+
+The split is Adil's own estimate. Every change was reviewed and accepted by Adil.
 
 ## Third-party software
 
@@ -34,4 +38,8 @@ The release ZIP writer, fixture server, in-page UI and website scripts are writt
 
 The extension ships no fonts or images. Its icon (`assets/icon.svg`, rendered to `public/icons/` by `scripts/icons.mjs`) and the website's mark, illustrations and social image were drawn for this project. The website's visual style takes general inspiration from modern one-page product sites; no text, images or code were copied. The reporting fixture and its data are synthetic and were made for this project. Example domains on the website use reserved `example` names.
 
-**Owner to confirm.** List any earlier code, templates or assets reused from before the build window.
+No code, templates or assets from before the build window were reused.
+
+## Demo video
+
+Made with [HyperFrames](https://hyperframes.heygen.com) (HTML rendered to video, with GSAP). Every product shot is a screen recording or popup still of the real extension, release 0.3.0, running in Chrome on the synthetic reporting site. The recording script is `video/capture/capture.mjs`. The film uses the same Bricolage Grotesque and Geist fonts as the website, the ClickSaver mark, sound effects from Pixabay (Pixabay Content License) and Kenney.nl (CC0). Music: "Happy Beats / Business Moves Vol. 10" by Sascha Ende, [ende.app](https://ende.app/en), licensed [CC BY 4.0](https://ende.app/en/standard-license); the credit is also shown on the video's end card. Narration is synthetic, made on device with the open Kokoro-82M voice model (voice "af_heart"). The demo site's restyle and the on-screen cursor exist only in the recording.

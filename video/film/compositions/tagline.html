@@ -1,0 +1,65 @@
+<template>
+  <style>
+@font-face{font-family:"Bricolage";src:url("assets/fonts/bricolage.woff2") format("woff2");font-weight:200 800;}
+@font-face{font-family:"Geist";src:url("assets/fonts/geist.woff2") format("woff2");font-weight:100 900;}
+@font-face{font-family:"Geist Mono";src:url("assets/fonts/geist-mono.woff2") format("woff2");font-weight:100 900;}
+#root{position:absolute;inset:0;overflow:hidden;font-family:"Geist",sans-serif;color:#111311;}
+.cam{position:absolute;left:0;top:0;width:1920px;height:1080px;}
+.cam video{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover;}
+.sup{position:absolute;left:80px;top:872px;display:flex;gap:0 .24em;align-items:baseline;background:#d4ff3f;color:#111311;font:800 70px/1 "Bricolage",sans-serif;letter-spacing:-.035em;padding:20px 30px 26px;border-radius:18px;box-shadow:0 18px 44px rgba(17,19,17,.22);white-space:nowrap;}
+.w{display:inline-block;}
+.cursor{position:absolute;left:0;top:0;width:64px;height:64px;z-index:20;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3));}
+.type{font-family:"Bricolage",sans-serif;font-weight:800;letter-spacing:-.045em;line-height:.98;color:#111311;}
+
+#s3-ground{position:absolute;inset:0;background:#d4ff3f;}
+#s3-l1{position:absolute;left:150px;top:290px;font-size:172px;}
+#s3-l2{position:absolute;left:150px;top:500px;font-size:172px;display:flex;gap:0 .22em;align-items:baseline;}
+#s3-box{display:inline-block;background:#111311;color:#d4ff3f;padding:.02em .2em .1em;border-radius:28px;}
+
+  </style>
+  <div id="root" data-composition-id="tagline" data-width="1920" data-height="1080">
+
+    <div id="s3-ground"></div>
+    <div id="s3-l1" class="type"><span class="w">Do</span> <span class="w">it</span> <span class="w">three</span> <span class="w">times.</span></div>
+    <div id="s3-l2" class="type"><span class="w">Then</span><span id="s3-box"><span class="w">never</span> <span class="w">again.</span></span></div>
+
+  </div>
+  <script>
+
+const tl = gsap.timeline({ paused: true });
+const W = 1920, H = 1080;
+function cam(cx, cy, s) {
+  const x = Math.min(0, Math.max(W - W * s, W / 2 - cx * s));
+  const y = Math.min(0, Math.max(H - H * s, H / 2 - cy * s));
+  return { x, y, scale: s };
+}
+function supIn(sel, t) {
+  const el = document.querySelector(sel);
+  tl.fromTo(el, { opacity: 1, clipPath: "inset(0% 100% 0% 0% round 18px)" },
+    { clipPath: "inset(0% 0% 0% 0% round 18px)", duration: 0.32, ease: "expo.out" }, t);
+  tl.fromTo(el.querySelectorAll(".w"), { opacity: 0, filter: "blur(6px)" },
+    { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.067, ease: "power2.out" }, t + 0.06);
+}
+function out(sel, t, d = 0.16) {
+  tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: d, ease: "power3.in" }, t);
+}
+function words(sel, t, stagger = 0.067) {
+  tl.fromTo(document.querySelectorAll(sel + " .w"), { opacity: 0, filter: "blur(8px)" },
+    { opacity: 1, filter: "blur(0px)", duration: 0.16, stagger, ease: "power2.out" }, t);
+}
+function click(sel, t) {
+  tl.to(sel, { scale: 0.84, duration: 0.07, ease: "power2.out", transformOrigin: "16% 10%" }, t);
+  tl.to(sel, { scale: 1, duration: 0.14, ease: "power2.out" }, t + 0.08);
+}
+// The cursor's tip sits at (10.7, 6.7) inside its 64 px box.
+const tip = (x, y) => ({ x: x - 10.7, y: y - 6.7 });
+
+
+tl.fromTo("#s3-ground", { clipPath: "circle(0px at 1291px 851px)" }, { clipPath: "circle(2300px at 1291px 851px)", duration: 0.32, ease: "power2.in" }, 0);
+words("#s3-l1", 0.22);
+words("#s3-l2", 0.85);
+tl.fromTo("#s3-box", { clipPath: "inset(0% 100% 0% 0% round 28px)" }, { clipPath: "inset(0% 0% 0% 0% round 28px)", duration: 0.34, ease: "expo.out" }, 0.92);
+
+    window.__timelines["tagline"] = tl;
+  </script>
+</template>
