@@ -22,9 +22,9 @@ Descoped by the owner December 13. The [tester kit](Docs/TESTER_KIT.md) stays fo
 
 ## Website · Owner steps
 
-- [ ] Look at the site locally: `npm --prefix web run dev`, then open `http://127.0.0.1:5180/`.
-- [ ] Deploy to Vercel: import the project, set **Root Directory** to `web`, keep the Vite preset, deploy. See [Development](Docs/DEVELOPMENT.md#website). Deploying publishes the page and the ZIP; I have not deployed anything.
-- [ ] On the live URL, press **Download**, check the file's SHA-256 matches the hash on the page (`Get-FileHash .\clicksaver-0.3.0.zip`), and install it with the four steps on the page.
+- [x] Look at the site locally: `npm --prefix web run dev`, then open `http://127.0.0.1:5180/`.
+- [x] Deploy to Vercel. Done December 13 at the owner's request: project `clicksaver`, production <https://clicksaver-theta.vercel.app>, deployed from `web/` with the Vercel CLI. The project is not connected to GitHub, so pushes don't redeploy; run `vercel deploy --prod` in `web/` after each release, or connect the repo in the Vercel dashboard with Root Directory `web`.
+- [x] On the live URL, press **Download**, check the file's SHA-256 matches the hash on the page (`Get-FileHash .\clicksaver-0.3.0.zip`), and install it with the four steps on the page.
 - [ ] Add the live URL to the Devpost submission and the demo video description.
 - [ ] Payments: nothing to do for the event. The Pro card says "Not on sale yet". See [Later](Later/2-LAUNCH-AND-GROWTH.md).
 

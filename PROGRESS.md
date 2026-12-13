@@ -108,7 +108,8 @@ Owner request, December 13: make it launch-ready and free for the event. See [De
 - [x] One-page website in `web/`: animated demo, install steps, privacy ledger, pricing (Free now, Pro $9 lifetime not on sale), FAQ. Serves the release ZIP with its SHA-256. Strict CSP, no forms or analytics.
 - [x] `Later/` backlog from quick wins to advanced, plus parked ideas.
 - [x] Owner real-site check and visual review. December 13, build `0.3.0+ecfd8fccfaa9`: the owner tested it and reports it works, as reported by the owner.
-- [ ] Vercel deploy (owner step; nothing has been deployed).
+- [x] Vercel deploy, December 13 at the owner's request: <https://clicksaver-theta.vercel.app>. Checked: page 200 with no console errors; CSP, HSTS and nosniff headers present; `/downloads/clicksaver-0.3.0.zip` served as an attachment with SHA-256 `ecfd8fcc…048a`, equal to `RELEASE.json`.
+- [x] Source pushed to <https://github.com/adilamjad00/ClickSaver>, branch `main`.
 
 Evidence · December 13, `0.3.0+ecfd8fccfaa9`, Chrome 158.0.8127.108, Node 22.15.0. `npm run release` passed: 40 tests in `npm test`, packaging, the clean-profile archive check, then the website build and its 2 checks. `npm run test:live` passed 3 of 3 in a visible Chrome window. (The first freeze, `0.3.0+1ee0c1df63eb`, was replaced after the live test led to clearer shortcut names.)
 

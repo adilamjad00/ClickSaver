@@ -19,7 +19,8 @@ The brief suggests a dropdown regression as an example. Use the issue actually o
 
 - [ ] Confirm event cutoff, eligibility, required fields, proof and asset rules.
 - [x] Freeze a tested archive with build ID, setup instructions, fixture and precise support limits. Release 0.3.0 and [reviewer instructions](REVIEWER.md) replace 0.2.0 as the submission build.
-- [ ] Deploy the website from `web/` to Vercel and check the Download button serves the 0.3.0 ZIP with the hash shown on the page.
+- [x] Deploy the website from `web/` to Vercel and check the Download button serves the 0.3.0 ZIP with the hash shown on the page. Live at <https://clicksaver-theta.vercel.app>.
+- [x] Source pushed to <https://github.com/adilamjad00/ClickSaver> (public, branch `main`).
 - [ ] Record the demo with the [demo script](DEMO.md).
 - [ ] Upload the demo and test all reviewer links in a clean session.
 - [ ] Write an individual contribution statement and inventory libraries, reused code, fonts, icons and third-party assets with their origins and terms. Inventory drafted in [Credits](CREDITS.md). The owner confirms the statement.
