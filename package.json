@@ -1,0 +1,34 @@
+{
+  "name": "clicksaver",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^22.12.0 || >=24.0.0"
+  },
+  "scripts": {
+    "build": "vite build && vite build --config vite.content.config.ts",
+    "typecheck": "tsc --noEmit",
+    "fixture": "vite tests/fixtures/reporting --host 127.0.0.1 --port 4174 --strictPort",
+    "test": "npm run typecheck && npm run build && node --test --test-concurrency=1 tests/detect.test.mjs tests/site.test.mjs tests/benchmark-summary.test.mjs tests/browser-smoke.test.mjs tests/replay.test.mjs tests/loop.test.mjs",
+    "package": "node scripts/package.mjs",
+    "verify:package": "node --test tests/package.test.mjs",
+    "test:live": "node --test tests/live-sites.test.mjs",
+    "web:sync": "node scripts/sync-web.mjs",
+    "web:build": "npm run web:sync && npm --prefix web run build && node --test tests/web.test.mjs",
+    "release": "npm test && npm run package && npm run verify:package && npm run web:build"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.1.32",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.0",
+    "puppeteer-core": "^24.39.0"
+  }
+}

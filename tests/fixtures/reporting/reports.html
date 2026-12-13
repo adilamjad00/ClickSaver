@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reports</title>
+    <link rel="stylesheet" href="/fixture.css">
+  </head>
+  <body>
+    <main>
+      <a id="return-to-workspace" href="/">Return to workspace</a>
+      <h1>Reports</h1>
+      <form id="report-filters">
+        <label for="date-range">Date range</label>
+        <select id="date-range" name="date-range">
+          <option value="30">Last 30 days</option>
+          <option value="7">Last 7 days</option>
+        </select>
+        <label for="queue">Queue</label>
+        <select id="queue" name="queue">
+          <option value="all">All queues</option>
+          <option value="support">Support</option>
+          <option value="operations">Operations</option>
+        </select>
+        <label for="report-search">Search reports</label>
+        <input id="report-search" name="search" type="search">
+        <button id="apply-filters" type="submit">Apply filters</button>
+      </form>
+      <button id="preview-report" type="button">Preview report</button>
+      <button id="send-report" type="button">Send report</button>
+      <details>
+        <summary>Synthetic privacy test fields</summary>
+        <label>Password <input id="fixture-password" type="password" autocomplete="current-password"></label>
+        <label>One-time code <input id="fixture-otp" autocomplete="one-time-code"></label>
+        <label>Card <input id="fixture-card" autocomplete="cc-number"></label>
+        <label>Notes <textarea id="fixture-notes"></textarea></label>
+        <label data-sensitive>Private field <input id="fixture-sensitive"></label>
+      </details>
+      <section aria-labelledby="result-title">
+        <h2 id="result-title">Report results</h2>
+        <p id="summary" role="status"></p>
+        <table>
+          <thead><tr><th scope="col">Report</th><th scope="col">Queue</th></tr></thead>
+          <tbody id="report-rows"></tbody>
+        </table>
+      </section>
+    </main>
+    <script type="module" src="/reports.ts"></script>
+  </body>
+</html>

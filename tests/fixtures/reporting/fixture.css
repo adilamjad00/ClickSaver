@@ -1,0 +1,40 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+}
+
+main {
+  max-width: 42rem;
+  margin: 3rem auto;
+  padding: 0 1rem;
+}
+
+form {
+  display: grid;
+  grid-template-columns: max-content minmax(8rem, 14rem);
+  align-items: center;
+  gap: 0.75rem;
+}
+
+select,
+button {
+  padding: 0.5rem;
+  font: inherit;
+}
+
+button {
+  grid-column: 2;
+  justify-self: start;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 0.5rem;
+  border-bottom: 1px solid GrayText;
+}
