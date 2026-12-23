@@ -74,7 +74,7 @@ test('version 1 fixture shortcuts migrate to the new step format', () => {
     ],
   });
   assert.ok(parsed);
-  assert.equal(parsed.version, 2);
+  assert.equal(parsed.version, 3);
   assert.deepEqual(parsed.steps.map(shortcut.stepLabel),
     ['Click “Open reports”', 'Wait for Reports', 'Set Queue to “Support”']);
 });

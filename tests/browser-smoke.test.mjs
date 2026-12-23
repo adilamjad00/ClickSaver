@@ -3,8 +3,8 @@ import { readFile } from 'node:fs/promises';
 import { createServer as createHttpServer } from 'node:http';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
-import puppeteer from 'puppeteer-core';
 import { createServer } from 'vite';
+import { closeWelcome, launchBrowser } from './helpers.mjs';
 
 const fromRoot = (path) => fileURLToPath(new URL(path, import.meta.url));
 
@@ -12,7 +12,8 @@ test('the unpacked extension learns a reporting workflow only with site consent'
   const manifest = JSON.parse(await readFile(fromRoot('../dist/manifest.json'), 'utf8'));
   assert.equal(manifest.manifest_version, 3);
   assert.equal(manifest.background.type, 'module');
-  assert.deepEqual(manifest.permissions, ['activeTab', 'scripting', 'storage']);
+  assert.deepEqual(manifest.permissions, ['activeTab', 'alarms', 'scripting', 'storage']);
+  assert.deepEqual(manifest.optional_permissions, ['notifications']);
   assert.deepEqual(manifest.optional_host_permissions, ['http://*/*', 'https://*/*']);
   assert.equal(manifest.commands._execute_action.suggested_key.default, 'Alt+Shift+K');
   assert.equal(manifest.incognito, 'not_allowed');
@@ -32,21 +33,13 @@ test('the unpacked extension learns a reporting workflow only with site consent'
   assert.ok(address && typeof address === 'object');
 
   // Puppeteer creates a temporary browser profile when userDataDir is omitted.
-  const browser = await puppeteer.launch({
-    ...(process.env.CLICKSAVER_CHROME
-      ? { executablePath: process.env.CLICKSAVER_CHROME }
-      : { channel: 'chrome' }),
-    enableExtensions: true,
-    headless: true,
-    pipe: true,
-    timeout: 15_000,
-  });
-  context.after(() => browser.close());
+  const browser = await launchBrowser(context);
 
   const extension = await browser.installExtension(fromRoot('../dist'));
   const extensionId = typeof extension === 'string' ? extension : extension.id;
   const popupUrl = `chrome-extension://${extensionId}/${manifest.action.default_popup}`;
   const workerUrl = `chrome-extension://${extensionId}/${manifest.background.service_worker}`;
+  assert.equal(await closeWelcome(browser, extensionId), true, 'a first install opens the welcome page');
   const page = await browser.newPage();
   await page.goto(`http://127.0.0.1:${address.port}/`);
   await Promise.all([

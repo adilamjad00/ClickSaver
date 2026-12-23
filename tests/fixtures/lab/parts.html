@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8"><title>Parts</title></head>
+  <body>
+    <h1>Parts</h1>
+    <lab-filter></lab-filter>
+    <iframe id="frame" title="Tools" src="/frame.html" width="400" height="120"></iframe>
+    <div id="tile" onclick="log.push('tile')" style="cursor:pointer">Weekly tile</div>
+    <label>Email <input id="email" type="email"></label>
+    <script>
+      window.log = [];
+      customElements.define('lab-filter', class extends HTMLElement {
+        connectedCallback() {
+          const root = this.attachShadow({ mode: 'open' });
+          root.innerHTML = '<label>Team <select id="team"><option value="all">All</option><option value="north">North</option></select></label> <button id="go">Show team</button>';
+          root.querySelector('button').addEventListener('click', () => log.push(`team ${root.querySelector('select').value}`));
+        }
+      });
+      addEventListener('keydown', (event) => {
+        if (event.altKey && event.key.toLowerCase() === 'g') { event.preventDefault(); log.push('keys'); }
+      });
+    </script>
+  </body>
+</html>

@@ -1,5 +1,8 @@
 import type { Role } from '../shared/capture';
-import type { RunView, StopReason, SuggestionView } from '../shared/shortcut';
+import { MAX_TEXT } from '../shared/shortcut';
+import type { Theme } from '../shared/settings';
+import type { OfferView, RunView, StopReason, SuggestionView } from '../shared/shortcut';
+import { pageRect } from './dom';
 
 const MARK = `<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#111311"/><path d="M11 8.5l11 6.2-4.9 1.4 2.9 5.3-2.4 1.3-2.9-5.3-3.7 3.5z" fill="#d4ff3f"/><circle cx="23.5" cy="23.5" r="1.6" fill="#d4ff3f"/><circle cx="19" cy="25.2" r="1.3" fill="#d4ff3f" opacity=".7"/><circle cx="25.2" cy="19" r="1.3" fill="#d4ff3f" opacity=".7"/></svg>`;
 
@@ -39,20 +42,25 @@ button.btn { font: inherit; font-weight: 600; font-size: 13.5px; padding: 9px 16
   transition: transform 120ms, background 120ms; }
 button.btn:hover { background: light-dark(#f4f5f2, #272a25); }
 button.btn:active { transform: scale(.97); }
-button.primary { background: #111311; border-color: #111311; color: #ffffff;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 2px 6px rgb(17 19 17 / 0.25); }
-button.primary:hover { background: #262925; }
-@media (prefers-color-scheme: dark) { button.primary { background: #d4ff3f; border-color: #d4ff3f; color: #111311; }
-  button.primary:hover { background: #c6f230; } }
+button.primary { background: light-dark(#111311, #d4ff3f); border-color: transparent; color: light-dark(#ffffff, #111311); }
+button.primary:hover { background: light-dark(#262925, #c6f230); }
 button:disabled { opacity: .5; cursor: default; }
 button:focus-visible { outline: 3px solid #7aa900; outline-offset: 2px; }
 .bar { height: 6px; border-radius: 99px; background: light-dark(#eef0eb, #262923); overflow: hidden; margin: 10px 0 12px; }
-.bar i { display: block; height: 100%; border-radius: inherit; background: #111311; transition: width 260ms ease; }
-@media (prefers-color-scheme: dark) { .bar i { background: #d4ff3f; } }
+.bar i { display: block; height: 100%; border-radius: inherit; background: light-dark(#111311, #d4ff3f); transition: width 260ms ease; }
 .state { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 3px 9px;
   border-radius: 99px; margin-bottom: 8px; background: light-dark(#f1f2ef, #252823); }
 .state.ok { background: #d4ff3f; color: #111311; }
 .state.warn { background: light-dark(#ffe9d6, #4a2f17); color: light-dark(#8a3c00, #ffc28a); }
+.field { border: 0; margin: 0 0 12px; padding: 0; display: grid; gap: 6px; }
+.field legend, .field span { padding: 0; font-size: 12px; font-weight: 600; color: light-dark(#5c605a, #a6aba2); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.chips button { font: inherit; font-size: 12.5px; font-weight: 600; padding: 6px 12px; border-radius: 99px; cursor: pointer; color: inherit;
+  border: 1px solid light-dark(#dfe1dc, #3a3e37); background: light-dark(#ffffff, #1f221e); }
+.chips button[aria-pressed="true"] { background: light-dark(#111311, #d4ff3f); border-color: transparent; color: light-dark(#ffffff, #111311); }
+.field input { font: inherit; padding: 9px 12px; border-radius: 12px; color: inherit; width: 100%;
+  border: 1px solid light-dark(#dfe1dc, #3a3e37); background: light-dark(#ffffff, #1f221e); }
+.field input:focus-visible { outline: 3px solid #7aa900; outline-offset: 1px; }
 .error { color: light-dark(#a3260b, #ffb4a3); }
 .hint { position: fixed; z-index: 2147483647; left: 50%; top: 16px; transform: translateX(-50%); padding: 10px 16px;
   border-radius: 99px; background: #111311; color: #fff; font: 600 13px/1.3 "Segoe UI", system-ui, sans-serif;
@@ -77,6 +85,7 @@ const REASONS: Record<StopReason, string> = {
   restarted: 'ClickSaver restarted during the run. The last action may have already happened.',
   handoff: 'This step sends, pays or deletes something, so it stays your call. Click the highlighted control yourself.',
   value: 'The page did not accept the value for this step.',
+  changed: 'The list on this page changed while it was being worked through, so rows no longer line up. Nothing else was clicked.',
 };
 
 export type UiHandlers = {
@@ -86,6 +95,9 @@ export type UiHandlers = {
   close(): void;
   repair(roles: Role[]): void;
   resume(): void;
+  accept(): void;
+  runOffer(id: string, values: Record<number, string>): Promise<boolean>;
+  dismissOffer(): void;
 };
 
 export function createUi(handlers: UiHandlers) {
@@ -228,7 +240,7 @@ export function createUi(handlers: UiHandlers) {
     const asks = view.variables.length ? ` It will ask for ${view.variables.map((item) => item.name).join(' and ')} each time.` : '';
     show('ClickSaver suggestion', [
       header(dismiss),
-      title('You did this 3 times.', 'Save it?'),
+      title(`You did this ${view.repeats} times.`, 'Save it?'),
       element('p', `“${view.name}” · ${view.steps.length} steps on ${new URL(view.origin).host}.${asks}`),
       stepList(view.steps),
       actions(save, button('Not now', dismiss)),
@@ -236,9 +248,67 @@ export function createUi(handlers: UiHandlers) {
     live.textContent = 'ClickSaver found a repeated task. Save it as a shortcut?';
   }
 
+  /** Offers a shortcut on its start page. It runs only if the user presses Run. */
+  function showOffer(view: OfferView) {
+    const dismiss = () => {
+      handlers.dismissOffer();
+      hide();
+    };
+    const values: Record<number, string> = {};
+    const run = button('Run', () => {
+      run.disabled = true;
+      void handlers.runOffer(view.id, values).then((started) => {
+        if (started) return;
+        run.disabled = false;
+        live.className = 'error';
+        live.textContent = 'The shortcut could not start. Reload the page and try again.';
+      });
+    }, true);
+    const check = () => { run.disabled = view.variables.some(({ index }) => !values[index]?.trim()); };
+    const questions = view.variables.map((variable) => {
+      const { index, name } = variable;
+      if (variable.kind === 'text') {
+        values[index] = view.defaults[index] ?? '';
+        const label = element('label', undefined, 'field');
+        const input = element('input');
+        Object.assign(input, { type: 'text', value: values[index], maxLength: MAX_TEXT, autocomplete: 'off' });
+        input.addEventListener('input', () => {
+          values[index] = input.value;
+          check();
+        });
+        // Keys typed into the card should not trigger the page's own shortcuts.
+        input.addEventListener('keydown', (event) => { if (event.key !== 'Escape') event.stopPropagation(); });
+        label.append(element('span', name), input);
+        return label;
+      }
+      const remembered = variable.options.find(({ value }) => value === view.defaults[index]);
+      values[index] = (remembered ?? variable.options[0]).value;
+      const group = element('fieldset', undefined, 'field');
+      const chips = element('div', undefined, 'chips');
+      const buttons = variable.options.map((option) => {
+        const chip = button(option.label, () => {
+          values[index] = option.value;
+          buttons.forEach((item, at) => item.setAttribute('aria-pressed', String(variable.options[at].value === option.value)));
+        });
+        chip.className = '';
+        chip.setAttribute('aria-pressed', String(option.value === values[index]));
+        return chip;
+      });
+      chips.append(...buttons);
+      group.append(element('legend', name), chips);
+      return group;
+    });
+    check();
+    show('ClickSaver offer', [header(dismiss), title(view.name, 'Run it now?'),
+      element('p', `${view.steps.length} steps, starting on this page.`), ...questions,
+      actions(run, button('Not now', dismiss))], dismiss);
+    live.textContent = '';
+  }
+
   function showRun(run: RunView) {
     hint.hidden = true;
-    const position = `Step ${Math.min(run.completed + 1, run.total)} of ${run.total}`;
+    const position = `Step ${Math.min(run.completed + 1, run.total)} of ${run.total}${run.round ? `, round ${run.round}` : ''}`;
+    const skipped = run.skipped ? ` ${run.skipped} skipped because ${run.skipped === 1 ? 'its control was' : 'their controls were'} not there.` : '';
     const bar = element('div', undefined, 'bar');
     const fill = element('i');
     fill.style.width = `${Math.round((run.completed / Math.max(run.total, 1)) * 100)}%`;
@@ -272,13 +342,16 @@ export function createUi(handlers: UiHandlers) {
     const [badge, lead] = headings[run.stage];
     const nodes: Node[] = [header(close),
       element('span', badge, run.stage === 'completed' ? 'state ok' : 'state warn'), title(run.name), bar];
-    if (run.stage === 'completed') nodes.push(element('p', `${lead} ${run.total} of ${run.total} steps.`));
+    if (run.stage === 'completed') nodes.push(element('p', skipped || run.completed < run.total ? `Finished after step ${Math.min(run.completed + 1, run.total)} of ${run.total}.${skipped}`
+      : `${lead} ${run.total} of ${run.total} steps.`));
     else {
       nodes.push(element('p', `${run.completed} of ${run.total} steps finished.${run.step ? ` Waiting on: ${run.step}.` : ''}`));
-      if (run.reason) nodes.push(element('p', REASONS[run.reason], 'muted'));
+      if (run.guess) nodes.push(element('p', `It may be called “${run.guess}” now. Nothing was clicked.`));
+      else if (run.reason) nodes.push(element('p', REASONS[run.reason], 'muted'));
     }
     const buttons = [];
-    if (run.pick) buttons.push(button('Fix this step', () => handlers.repair(run.pick!), true));
+    if (run.guess) buttons.push(button('Use it and continue', handlers.accept, true));
+    if (run.pick) buttons.push(button('Fix this step', () => handlers.repair(run.pick!), !run.guess));
     buttons.push(button(run.stage === 'completed' ? 'Done' : 'Close', close, !run.pick));
     nodes.push(actions(...buttons));
     show('ClickSaver run status', nodes, close);
@@ -287,7 +360,7 @@ export function createUi(handlers: UiHandlers) {
 
   function highlight(target: HTMLElement, text: string) {
     mount();
-    const rect = target.getBoundingClientRect();
+    const rect = pageRect(target);
     Object.assign(marker.style, {
       left: `${rect.left + scrollX - 5}px`, top: `${rect.top + scrollY - 5}px`,
       width: `${rect.width + 10}px`, height: `${rect.height + 10}px`,
@@ -327,5 +400,12 @@ export function createUi(handlers: UiHandlers) {
     if (event.isTrusted && (event as KeyboardEvent).key === 'Escape' && !card.hidden) onEscape?.();
   });
 
-  return { showSuggestion, showRun, highlight, clearHighlight, pickHint, repaired, owns, hide, destroy };
+  function setTheme(theme: Theme) {
+    card.style.colorScheme = theme === 'system' ? '' : theme;
+  }
+
+  /** True while the card holds something the user has not answered. */
+  const busy = () => host.isConnected && (!card.hidden || !hint.hidden);
+
+  return { showSuggestion, showOffer, busy, setTheme, showRun, highlight, clearHighlight, pickHint, repaired, owns, hide, destroy };
 }

@@ -22,8 +22,13 @@ test('the website serves exactly the packaged release build', async () => {
 test('the website states no claim the extension does not back', async () => {
   const html = String(await read('web/index.html'));
   const manifest = JSON.parse(await read('public/manifest.json'));
-  assert.match(html, new RegExp(manifest.commands._execute_action.suggested_key.default.replaceAll('+', '</kbd> <kbd>')
-    .replace(/^/, '<kbd>') + '</kbd>'));
+  const keys = manifest.commands._execute_action.suggested_key.default.split('+').map((key) => `<kbd>${key}</kbd>`);
+  assert.ok(html.includes(keys.join('<span>+</span>')), 'the page shows the real shortcut key');
   assert.doesNotMatch(html, /<form|https?:\/\/(?!openapi)[^"' ]*(analytics|gtag|segment|hotjar)/i, 'no tracking or data collection');
-  assert.match(html, /Not on sale yet/, 'paid tier is not sold before payments exist');
+  const billing = JSON.parse(await read('billing.config.json'));
+  assert.deepEqual(JSON.parse(await read('web/src/billing.json')), billing, 'site and extension share one billing config');
+  // The page as written sells nothing. A checkout link is added only from the billing config.
+  assert.match(html, /Open to everyone during early access/);
+  assert.doesNotMatch(html, /href="https?:[^"]*(checkout|polar\.sh)/i);
+  assert.doesNotMatch(html, /[A-Z]+_CLAIM|TODO|lorem ipsum/i, 'no placeholders');
 });

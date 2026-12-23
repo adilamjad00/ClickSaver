@@ -1,16 +1,12 @@
 import assert from 'node:assert/strict';
-import { mkdtemp } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
 import { test } from 'node:test';
 import { delay, launchBrowser, openExtension, performChore, startFixture } from './helpers.mjs';
 
-test('three repeats become a saved shortcut that runs, survives restart and deletes', { timeout: 180_000 }, async (context) => {
+test('three repeats become a saved shortcut that runs', { timeout: 180_000 }, async (context) => {
   const baseUrl = await startFixture(context);
-  const profile = await mkdtemp(join(tmpdir(), 'clicksaver-loop-'));
-  let browser = await launchBrowser(context, { userDataDir: profile });
-  let session = await openExtension(context, browser, baseUrl);
-  let { page } = session;
+  const browser = await launchBrowser(context);
+  const session = await openExtension(context, browser, baseUrl);
+  const { page } = session;
   await session.enableSite();
   const suggestions = () => session.storage('session', 'suggestionsV1');
 
@@ -77,11 +73,21 @@ test('three repeats become a saved shortcut that runs, survives restart and dele
   await test('CS-03 Escape dismisses a new suggestion, restores focus and saves nothing', async () => {
     // The run ended on Reports; return to the workspace to start fresh repeats.
     await Promise.all([page.waitForNavigation(), page.click('#return-to-workspace')]);
+    // Run once more and leave its “Shortcut finished” card open.
+    const popup = await session.openPopup();
+    await popup.waitForSelector('button.run', { timeout: 5_000 });
+    await popup.click('button.run');
+    await popup.close();
+    await session.waitFor(() => session.run(), (value) => value?.stage === 'completed', 'second run');
+    await Promise.all([page.waitForNavigation(), page.click('#return-to-workspace')]);
     // A different workflow shape: the date range is left alone. A saved shape is not offered again.
     for (let repeat = 0; repeat < 3; repeat += 1) await performChore(page, { queuePresses: 2, range: false });
     const items = await session.waitFor(suggestions, (list) => list?.length === 2, 'second suggestion');
     assert.equal(items[1].name, 'Reports: Operations');
     await session.waitFor(() => session.inPageUi(), (value) => value.visible && /Operations/.test(value.text), 'prompt');
+    await page.reload();
+    await session.waitFor(() => session.inPageUi(), (value) => value.visible, 'card after a reload');
+    assert.match((await session.inPageUi()).text, /You did this 3 times/, 'a finished run does not cover a new suggestion');
     await page.focus('#open-reports');
     await session.focusInPage('Save shortcut');
     await page.keyboard.press('Escape');
@@ -93,32 +99,5 @@ test('three repeats become a saved shortcut that runs, survives restart and dele
     await delay(300);
     assert.notEqual((await session.inPageUi()).visible, true, 'a dismissed workflow is not offered again this session');
     assert.equal((await suggestions()).length, 2);
-  });
-
-  await test('CS-03 and CS-06 the shortcut survives a browser restart and deletion persists', async () => {
-    await browser.close();
-    browser = await launchBrowser(context, { userDataDir: profile });
-    // The relaunched test browser needs the same unpacked build loaded again; its ID is path-derived.
-    session = await openExtension(context, browser, baseUrl);
-    ({ page } = session);
-    assert.equal((await session.storage('session', 'captureTraceV1'))?.length ?? 0, 0, 'session data cleared');
-    const popup = await session.openPopup();
-    await popup.waitForFunction(() => document.body.textContent.includes('Reports: Last 7 days, Support'), { timeout: 5_000 });
-    const click = (label) => popup.evaluate((text) =>
-      [...document.querySelectorAll('button')].find((node) => node.textContent === text).click(), label);
-    await click('Delete');
-    await popup.waitForFunction(() => document.body.textContent.includes('Confirm delete'), { timeout: 2_000 });
-    await click('Confirm delete');
-    await popup.waitForFunction(() => document.body.textContent.includes('None yet'), { timeout: 5_000 });
-    await popup.close();
-    assert.deepEqual(await session.storage('local', 'shortcutsV1'), []);
-
-    await browser.close();
-    browser = await launchBrowser(context, { userDataDir: profile });
-    session = await openExtension(context, browser, baseUrl);
-    assert.deepEqual(await session.storage('local', 'shortcutsV1'), []);
-    const reopened = await session.openPopup();
-    await reopened.waitForFunction(() => document.body.textContent.includes('None yet'), { timeout: 5_000 });
-    await reopened.close();
   });
 });

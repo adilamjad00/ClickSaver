@@ -88,7 +88,12 @@ test('live: install from the website, then learn and run tasks on two real sites
   }
   async function suggestionFor(host) {
     return session.waitFor(() => session.storage('session', 'suggestionsV1'),
-      (items) => items?.some((item) => item.origin.includes(host) && item.status === 'pending'), `suggestion on ${host}`, 15_000);
+      (items) => items?.some((item) => item.origin.includes(host) && item.status === 'pending'), `suggestion on ${host}`, 15_000)
+      .catch(async (error) => {
+        const trace = await session.storage('session', 'captureTraceV1') ?? [];
+        context.diagnostic(`observed: ${trace.map((item) => `${item.kind} ${item.target?.name ?? item.route} @${item.time % 1_000_000}`).join(' | ')}`);
+        throw error;
+      });
   }
   async function runFromPopup(prepare) {
     await (await session.worker()).evaluate(() => chrome.storage.session.remove('runsV1'));
@@ -108,8 +113,13 @@ test('live: install from the website, then learn and run tasks on two real sites
       await page.goto(FORM, { waitUntil: 'networkidle2' });
       await page.focus('select[name="my-select"]');
       for (let press = 0; press < presses; press += 1) await page.keyboard.press('ArrowDown');
-      await page.click('#my-check-2');
-      await page.click('#my-radio-2');
+      for (const control of ['#my-check-2', '#my-radio-2']) {
+        // The page scrolls smoothly, and a click during the scroll can land beside the control.
+        await page.$eval(control, (node) => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
+        await page.click(control);
+        assert.ok(await page.$eval(control, (node) => node.checked), `${control} was really clicked`);
+      }
+      await page.$eval('button[type="submit"]', (node) => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
       await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle2' }), page.click('button[type="submit"]')]);
     }
     await chore(1);

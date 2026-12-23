@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import puppeteer from 'puppeteer-core';
 import { createServer } from 'vite';
@@ -6,10 +7,10 @@ import { createServer } from 'vite';
 export const fromRoot = (path) => fileURLToPath(new URL(path, import.meta.url));
 export const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-export async function startFixture(context) {
+export async function startFixture(context, name = 'reporting') {
   const server = await createServer({
     configFile: false,
-    root: fromRoot('./fixtures/reporting/'),
+    root: fromRoot(`./fixtures/${name}/`),
     server: { host: '127.0.0.1', port: 0 },
     logLevel: 'silent',
   });
@@ -30,8 +31,24 @@ export async function launchBrowser(context, options = {}) {
     timeout: 15_000,
     ...options,
   });
-  context.after(() => browser.close().catch(() => {}));
+  // Chrome can take half a minute to shut down. The profile is temporary, so end the process instead.
+  // A test that checks what survives a restart closes its browser itself first.
+  context.after(() => {
+    const own = browser.process();
+    if (!own || own.exitCode !== null || own.signalCode !== null) return;
+    // On Windows the child processes keep the temporary profile locked, so end the whole tree.
+    if (process.platform === 'win32') spawnSync('taskkill', ['/pid', String(own.pid), '/T', '/F'], { stdio: 'ignore' });
+    else own.kill('SIGKILL');
+  });
   return browser;
+}
+
+/** A first install opens the welcome page. Tests drive the page under test, so they close it. */
+export async function closeWelcome(browser, extensionId) {
+  const target = await browser.waitForTarget((entry) => entry.url().startsWith(`chrome-extension://${extensionId}/app.html`),
+    { timeout: 5_000 }).catch(() => undefined);
+  await (await target?.asPage())?.close();
+  return target !== undefined;
 }
 
 /** Loads the unpacked build and returns helpers bound to one fixture tab. */
@@ -40,6 +57,7 @@ export async function openExtension(context, browser, baseUrl, extensionPath = f
   const extensionId = typeof extension === 'string' ? extension : extension.id;
   const popupUrl = `chrome-extension://${extensionId}/popup.html`;
   const workerUrl = `chrome-extension://${extensionId}/background.js`;
+  await closeWelcome(browser, extensionId);
   const page = await browser.newPage();
   await page.goto(`${baseUrl}/`);
 
@@ -63,6 +81,26 @@ export async function openExtension(context, browser, baseUrl, extensionPath = f
       await popup.waitForFunction(() => document.querySelector('[role="status"]')?.textContent?.startsWith('Extension ready'),
         { timeout: 5_000 });
       return popup;
+    },
+    /** Opens a dashboard page, which may also send the messages a user would send from it. */
+    async openApp(route = 'shortcuts') {
+      const app = await browser.newPage();
+      const errors = [];
+      app.on('pageerror', (error) => errors.push(String(error)));
+      app.on('console', (message) => message.type() === 'error' && errors.push(message.text()));
+      await app.goto(`chrome-extension://${extensionId}/app.html#${route}`);
+      await app.waitForSelector('h1', { timeout: 5_000 });
+      return Object.assign(app, { errors, send: (message) => app.evaluate((value) => chrome.runtime.sendMessage(value), message) });
+    },
+    async tabId(target = page) {
+      const url = target.url();
+      return (await session.worker()).evaluate(async (wanted) => (await chrome.tabs.query({})).find((tab) => tab.url === wanted)?.id, url);
+    },
+    async seed(...records) {
+      await (await session.worker()).evaluate((items) => chrome.storage.local.set({ shortcutsV1: items }), records);
+    },
+    async clearRuns() {
+      await (await session.worker()).evaluate(() => chrome.storage.session.remove('runsV1'));
     },
     async storage(area, key) {
       const worker = await session.worker();
@@ -88,12 +126,12 @@ export async function openExtension(context, browser, baseUrl, extensionPath = f
       // still performs the production permission request and exact-origin opt-in.
       const settings = await browser.newPage();
       await settings.goto('chrome://extensions/');
-      await settings.evaluate((id) => new Promise((resolve, reject) => {
-        chrome.developerPrivate.addHostPermission(id, 'http://127.0.0.1/*', () => {
+      await settings.evaluate((id, pattern) => new Promise((resolve, reject) => {
+        chrome.developerPrivate.addHostPermission(id, pattern, () => {
           if (chrome.runtime.lastError) reject(new Error(chrome.runtime.lastError.message));
           else resolve();
         });
-      }), extensionId);
+      }), extensionId, `http://${new URL(baseUrl).hostname}/*`);
       await settings.close();
       const popup = await session.openPopup();
       await popup.click('button');

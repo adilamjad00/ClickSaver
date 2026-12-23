@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8"><title>Lab</title></head>
+  <body>
+    <h1>Lab</h1>
+    <p><a id="open-desk" href="/">Open desk</a> <a href="/rows.html">Rows</a></p>
+    <label>Order <input id="order" type="text"></label>
+    <button id="look-up" type="button">Look up</button>
+    <output id="found"></output>
+    <script>
+      const desk = localStorage.getItem('desk');
+      if (desk) document.querySelector('#open-desk').href = desk;
+      const log = JSON.parse(localStorage.getItem('orders') ?? '[]');
+      document.querySelector('#look-up').addEventListener('click', () => {
+        const order = document.querySelector('#order').value;
+        // A blocked order loses its button, so a run over a list has something to stop on.
+        document.querySelector('#found').textContent = `Order ${order}`;
+        log.push(order);
+        localStorage.setItem('orders', JSON.stringify(log));
+        if (order === 'blocked') return;
+        const close = document.createElement('button');
+        close.textContent = 'Mark as seen';
+        close.addEventListener('click', () => localStorage.setItem('seen', String(Number(localStorage.getItem('seen') ?? 0) + 1)));
+        document.body.append(close);
+      });
+    </script>
+  </body>
+</html>

@@ -12,6 +12,8 @@ export type Observation = CaptureEvent & {
   tabId: number;
   documentId: string;
   time: number;
+  /** The page address had a query. Its content is not kept. */
+  query?: boolean;
 };
 
 export async function readTrace(now = Date.now()): Promise<Observation[]> {

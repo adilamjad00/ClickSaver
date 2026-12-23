@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "properties": {
+    "allowedSites": {
+      "title": "Sites where ClickSaver may be turned on",
+      "description": "Hostnames such as crm.example.com. *.example.com also covers subdomains. Leave unset to allow every site.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "disableSharing": {
+      "title": "Turn off share codes",
+      "type": "boolean"
+    },
+    "disableSync": {
+      "title": "Turn off Chrome sync",
+      "type": "boolean"
+    }
+  }
+}

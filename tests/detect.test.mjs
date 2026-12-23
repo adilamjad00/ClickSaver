@@ -140,7 +140,7 @@ test('short and overlong sequences are ignored', () => {
   assert.equal(detect.findOccurrences(short).length, 0);
 
   const long = [...start(), click('/', OPEN), nav('/reports.html')];
-  for (let index = 0; index < 12; index += 1) long.push(click('/reports.html', APPLY));
+  for (let index = 0; index < 30; index += 1) long.push(click('/reports.html', APPLY));
   long.push(nav('/'));
   assert.equal(detect.findOccurrences(long).length, 0);
 });

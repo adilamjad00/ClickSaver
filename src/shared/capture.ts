@@ -19,9 +19,19 @@ export type CaptureEvent =
   | { kind: 'select'; target: Target; value: string; label: string }
   | { kind: 'check'; target: Target; checked: boolean }
   | { kind: 'text'; target: Target }
-  | { kind: 'enter'; target: Target };
+  | { kind: 'enter'; target: Target }
+  | { kind: 'keys'; combo: string };
 
 export type ActionEvent = Exclude<CaptureEvent, { kind: 'navigation' | 'boundary' }>;
+/** Actions performed on a named control. Keyboard shortcuts act on the page as a whole. */
+export type TargetEvent = Exclude<ActionEvent, { kind: 'keys' }>;
+
+/**
+ * Named keyboard shortcuts only: a modifier plus one key, or a function key. A plain letter
+ * could be typed text, so it is never accepted. Combinations with Enter are left out because
+ * many sites use them to send, and a run must never send for the user.
+ */
+export const COMBO = /^(?:(?:Ctrl|Alt|Meta)\+(?:Shift\+)?(?:[A-Z0-9/.]|Arrow(?:Up|Down|Left|Right)|F(?:[1-9]|1[0-2]))|F(?:[1-9]|1[0-2]))$/;
 
 export const STABLE_ID = /^[A-Za-z][\w-]{0,40}$/;
 
@@ -54,7 +64,7 @@ export function decodeTarget(value: unknown): Target | undefined {
 }
 
 /** Roles a step kind may act on. Repairs and replays must stay within these. */
-export function rolesFor(kind: ActionEvent['kind']): readonly Role[] {
+export function rolesFor(kind: TargetEvent['kind']): readonly Role[] {
   if (kind === 'click') return CLICK_ROLES;
   if (kind === 'check') return CHECK_ROLES;
   if (kind === 'select') return ['select'];
@@ -67,6 +77,9 @@ export function decodeEvent(value: unknown): CaptureEvent | undefined {
   const item = value as Record<string, unknown>;
   const count = Object.keys(item).length;
   if ((item.kind === 'navigation' || item.kind === 'boundary') && count === 1) return { kind: item.kind };
+  if (item.kind === 'keys') {
+    return count === 2 && typeof item.combo === 'string' && COMBO.test(item.combo) ? { kind: 'keys', combo: item.combo } : undefined;
+  }
   const target = decodeTarget(item.target);
   if (!target) return;
   if ((item.kind === 'click' || item.kind === 'text' || item.kind === 'enter') && count === 2

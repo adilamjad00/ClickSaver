@@ -9,6 +9,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         popup: fileURLToPath(new URL('./popup.html', import.meta.url)),
+        app: fileURLToPath(new URL('./app.html', import.meta.url)),
         background: fileURLToPath(new URL('./src/background/index.ts', import.meta.url)),
       },
       output: {

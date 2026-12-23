@@ -1,6 +1,6 @@
 {
   "name": "clicksaver",
-  "version": "0.3.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -10,12 +10,14 @@
     "build": "vite build && vite build --config vite.content.config.ts",
     "typecheck": "tsc --noEmit",
     "fixture": "vite tests/fixtures/reporting --host 127.0.0.1 --port 4174 --strictPort",
-    "test": "npm run typecheck && npm run build && node --test --test-concurrency=1 tests/detect.test.mjs tests/site.test.mjs tests/benchmark-summary.test.mjs tests/browser-smoke.test.mjs tests/replay.test.mjs tests/loop.test.mjs",
+    "test": "npm run typecheck && npm run build && npm run test:unit && npm run test:browser",
+    "test:unit": "node --test tests/detect.test.mjs tests/shared.test.mjs tests/site.test.mjs tests/benchmark-summary.test.mjs",
+    "test:browser": "node --test --test-concurrency=3 tests/restart.test.mjs tests/engine.test.mjs tests/update.test.mjs tests/replay.test.mjs tests/dashboard.test.mjs tests/product.test.mjs tests/browser-smoke.test.mjs tests/loop.test.mjs",
     "package": "node scripts/package.mjs",
     "verify:package": "node --test tests/package.test.mjs",
     "test:live": "node --test tests/live-sites.test.mjs",
     "web:sync": "node scripts/sync-web.mjs",
-    "web:build": "npm run web:sync && npm --prefix web run build && node --test tests/web.test.mjs",
+    "web:build": "npm run web:sync && npm --prefix web run build && node --test tests/web.test.mjs tests/web-pages.test.mjs",
     "release": "npm test && npm run package && npm run verify:package && npm run web:build"
   },
   "dependencies": {

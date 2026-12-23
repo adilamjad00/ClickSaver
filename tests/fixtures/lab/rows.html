@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8"><title>Rows</title></head>
+  <body>
+    <h1>Rows</h1>
+    <div id="banner"></div>
+    <table><tbody id="rows"></tbody></table>
+    <button id="next" type="button">Next page</button>
+    <button id="finish" type="button">Finish up</button>
+    <script>
+      // ?-free modes come from session storage, as in the reporting fixture.
+      const mode = sessionStorage.getItem('lab-mode') ?? '';
+      window.log = [];
+      let page = 1;
+      const rows = document.querySelector('#rows');
+      for (const name of mode === 'empty' ? [] : ['Alpha', 'Beta', 'Gamma', 'Delta']) {
+        const row = rows.insertRow();
+        row.insertCell().textContent = name;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = 'Export';
+        button.addEventListener('click', () => {
+          log.push(name);
+          if (mode === 'vanish') row.remove();
+        });
+        row.insertCell().append(button);
+      }
+      const next = document.querySelector('#next');
+      next.addEventListener('click', () => {
+        page += 1;
+        log.push(`page ${page}`);
+        if (page === 4) next.remove();
+      });
+      document.querySelector('#finish').addEventListener('click', () => log.push('finish'));
+      if (mode === 'banner') {
+        const close = document.createElement('button');
+        close.textContent = 'Close banner';
+        close.addEventListener('click', () => { log.push('banner'); close.remove(); });
+        document.querySelector('#banner').append(close);
+      }
+      if (mode === 'relabeled') {
+        next.removeAttribute('id');
+        next.textContent = 'Next page of results';
+      }
+    </script>
+  </body>
+</html>
