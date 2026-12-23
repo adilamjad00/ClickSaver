@@ -1,5 +1,9 @@
 # Product requirements
 
+> **1.0.0 goes beyond this MVP scope.** Rename, import and export, tasks across two sites, same-origin frames, lists, repeats,
+> reminders and Chrome sync are built. The acceptance criteria CS-01 to CS-06 still hold and are tested. Accounts, a ClickSaver
+> server, mobile and AI stay out. See [Decisions](DECISIONS.md#release-100--december-23) and the [backlog status](../Later/README.md).
+
 ClickSaver helps people who regularly perform the same multi-step task in Chrome. A reporting freelancer might open a dashboard, pick a fixed date range, set a filter, and export a report. The automatic suggestion is the product differentiator. The user starts learning by enabling a site and doing the chore normally. The case study estimates six to twenty clicks per manual chore. Treat that range as a hypothesis until measured.
 
 ## Users and candidate tasks

@@ -1,5 +1,8 @@
 # Post-event roadmap
 
+> Step 1 is built in 1.0.0; the store account and domain are owner steps in [Manual TODO](../MANUAL_TODO.md). Folders, tags,
+> recipes, sharing and sync are built. What is left here is learning from real users.
+
 1. **Free personal release.** Verify name availability, Chrome Web Store policies, permissions and privacy disclosures. Prepare support contact, verified workflows and a clean package. A Next.js landing page is optional.
 2. **Product validation.** Interview at least ten users before setting a price. Test demand for cloud backup and sync, shared team shortcuts, and ready-made recipes. A company-branded launch is a post-event idea and depends on verified event terms.
 3. **Paid exploration.** Define the data, consent and account implications before selecting a cloud or sharing feature.

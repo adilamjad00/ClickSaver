@@ -1,5 +1,9 @@
 # Pattern detection
 
+**Current settings (1.0.0).** 3–25 steps, a 30-minute window, and a pause of 8 seconds that ends a task (5–30 in Settings).
+Three repeats by default (2–5 in Settings). Dropdown values are ignored when counting, and a value that varies becomes a
+question. A task may cross two enabled sites. The time each repeat took gives the “by hand” time used for time saved.
+
 A repeat is one completed, independent occurrence of the same normalized sequence on the same enabled origin and starting route. Observe user activity before detection in a bounded on-device session buffer. Create a persistent shortcut after Save.
 
 1. Accept trusted top-level events that passed the privacy gate. Collapse eligible typing into one committed input step on debounce or blur and deduplicate navigation checkpoints by document and route. Drop extension UI and run-generated activity.

@@ -1,6 +1,40 @@
 # ClickSaver progress
 
-Updated December 13, 2026 in Lahore. Current build: `0.3.0+ecfd8fccfaa9`. See the [implementation plan](IMPLEMENTATION_PLAN.md) for phase exit criteria and [Manual TODO](MANUAL_TODO.md) for owner actions.
+Updated December 23, 2026 in Lahore. Current build: `1.0.0+366c2000d524`, not yet published. See the [implementation plan](IMPLEMENTATION_PLAN.md) for phase exit criteria and [Manual TODO](MANUAL_TODO.md) for owner actions.
+
+## Release 1.0.0 · Product release · Built and tested, not published
+
+Owner request, December 23: turn the hackathon build into a product, starting with everything in `Later/`. What was built, left to
+the owner or not built is listed item by item in [Later](Later/README.md). Choices are in [Decisions](Docs/DECISIONS.md#release-100--december-23).
+
+- [x] Quick wins 0.1–0.13 and Pro features 1.1–1.9.
+- [x] Repeats, missing-step choices, proposed controls, frames, web components, key combinations and tasks across two sites.
+- [x] Dashboard, welcome page, dark theme, bundled fonts.
+- [x] Backup, share codes, Chrome sync, administrator policy, licence activation (locked off until a shop is configured).
+- [x] Ten-page website with privacy, terms, changelog, support, recipes and a practice site.
+- [x] Store listing, launch posts, store images, guide to selling Pro.
+- [ ] Owner steps in [Manual TODO](MANUAL_TODO.md): own check, deploy, store, payments.
+
+Evidence · December 23, `1.0.0+366c2000d524`, Chrome 158.0.8127.108, Node 22.24.0.
+
+| Check | Result |
+| --- | --- |
+| Types and unit tests | Clean; 38 of 38 pass |
+| Browser suites on Chrome | 38 of 38 pass, eight files |
+| Browser suites on Microsoft Edge | 38 of 38 pass on the same build |
+| Release archive in a clean profile | Pass. The ZIP hash matches `RELEASE.json`, and rebuilding gives the same build ID |
+| Website, ten pages at two widths under the production headers | Pass. The served ZIP is the release ZIP |
+| Live: download from the website, then two public practice sites | Pass, three runs in a row (Selenium web form, Playwright TodoMVC) |
+
+Found and fixed while testing:
+
+- After an extension update, the old page script threw “Extension context invalidated” into open pages. It now stops quietly, and a test covers the update.
+- A finished run's card came back over a new suggestion, and followed the tab to other sites. A new suggestion now closes it. Covered by the loop test.
+- The live form test failed in 4 of its first 6 runs. In both failures where the form was logged, it had received one tick instead of two, matching what ClickSaver recorded: the test clicked while the page was still scrolling. The test now scrolls first and checks that each box is ticked.
+
+Not tested · Chrome's own permission dialogs, a real notification on screen, sync between two computers, a purchase or licence key
+with Polar itself, administrator policy from a real admin console, sites behind a login, Brave and Arc. Screen reader use was not
+tried by hand. No outside user has tried 1.0.0. The demo film shows 0.3.0.
 
 ## Phase 1 · MV3 scaffold and reporting fixture · Complete
 

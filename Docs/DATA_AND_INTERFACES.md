@@ -1,5 +1,36 @@
 # Data and internal interfaces
 
+## Current contract · 1.0.0
+
+Shortcut records are version 3, defined in [shortcut.ts](../src/shared/shortcut.ts), with 3–25 learned steps. Versions 1 and 2
+are migrated on read. Records that fail validation are kept and shown as unreadable, never run.
+
+| Key | Area | Holds |
+| --- | --- | --- |
+| `shortcutsV1` | local | Saved shortcuts, in the user's order |
+| `captureOriginsV1` | local | Sites the user turned on |
+| `settingsV1`, `licenseV1`, `syncStatusV1` | local | Settings, an activated key, the last sync result |
+| `answersV1` | local | Answers the user asked to remember, by shortcut |
+| `statsV1` | local | Runs and time saved per day |
+| `deletedV1` | local | Recently deleted records for Undo, and markers so sync does not bring them back |
+| `captureTraceV1`, `suggestionsV1` | session | Recent actions and suggestions |
+| `runsV1`, `listV1`, `documentsV1`, `offersV1`, `pausedV1` | session | Active runs, list outcomes, page documents, dismissed offers, pauses |
+| `s_*`, `d_*` | sync | One item per shortcut and per deletion, only with sync on |
+
+| Step option | Meaning |
+| --- | --- |
+| `skip` | Left out of runs |
+| `onMissing` | `skip` passes over a missing control, `finish` ends the run early. Without it the run stops |
+| `fixed` | A dropdown question pinned to one value |
+| `origin` | The step happens on another enabled site |
+| `loop` on the shortcut | Repeats a range `until` its first control is gone, or for `each` control with the same label, up to 100 rounds |
+
+Message names are handled in [index.ts](../src/background/index.ts), and the shapes the pages receive are in
+[messages.ts](../src/shared/messages.ts). Messages from extension pages and from web pages go through separate handlers.
+A web page can only observe, answer its own card, and fix or cancel its own run.
+
+The sections below describe earlier versions.
+
 Schema v1 is proposed. All runtime envelopes receive structural and context validation. Version durable records so upgrades can preserve supported data and show a recoverable error for unknown versions.
 
 | Record | Fields and invariants |

@@ -1,5 +1,23 @@
 # Level 2: launch, payments and growth
 
+## Status in 1.0.0
+
+| # | Status | Notes |
+| --- | --- | --- |
+| 2.1 | Ready for the owner | The checkout button appears once `billing.config.json` is filled in. See [Selling Pro](../Launch/SELLING_PRO.md) |
+| 2.2 | Built, not tried with Polar | Activate, remove and device limit pass unit tests against a fake server |
+| 2.3 | Ready for the owner | [Listing text, answers and images](../Launch/STORE_LISTING.md) |
+| 2.4 | Built | A button in Settings. Nothing is checked in the background |
+| 2.5 | Built | Privacy, terms, changelog and support pages. Refund terms are missing until Pro is sold |
+| 2.6 | Not built | Needs a form provider and a privacy notice |
+| 2.7 | Ready for the owner | [Posts](../Launch/POSTS.md) |
+| 2.8 | Built | Twelve recipes and a practice site |
+| 2.9 | Not built | Needs a server and an owner decision on telemetry |
+| 2.10 | Edge tested | The browser suite passes on Edge. Brave and Arc are untested |
+| 2.11 | Not built | A separate port and store |
+
+The original plan follows.
+
 | # | Item | Plan | Open questions |
 | --- | --- | --- | --- |
 | 2.1 | **Payments on the website** | Merchant-of-record checkout (Lemon Squeezy, Paddle or Gumroad) linked from the Pricing card. The provider handles tax and receipts | Which provider pays out to the owner's country; refund window (14 days suggested) |

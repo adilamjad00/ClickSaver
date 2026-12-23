@@ -21,6 +21,19 @@ Run `npm test` to validate the unpacked build in a new Chrome profile. The test 
 
 ## Automated replay and loop checks
 
-`npm test` also runs [detection unit tests](../tests/detect.test.mjs) and [site and contract tests](../tests/site.test.mjs) through Vite, the [replay test](../tests/replay.test.mjs) and the [loop test](../tests/loop.test.mjs). Files run one at a time. The replay test seeds a shortcut and sets fixture modes through `sessionStorage` key `clicksaver-fixture-mode`: `delayed:<ms>`, `missing`, `disabled`, `duplicate` or `renamed` (Apply becomes **Run report**, for repair). Reports also has a **Search reports** box for text questions and a **Send report** button, counted in `document.body.dataset.sendCount`, for the risky-click handoff. The fixture counts submissions in `document.body.dataset.applyCount`. The loop test uses a temporary persisted profile for the restart check and covers Escape dismissal and focus restoration through DevTools focus plus a real key press. `npm run verify:package` repeats the loop against the extracted release archives. The in-page UI is a closed shadow root, so tests read and click it through DevTools DOM piercing with real mouse input.
+`npm test` also runs [detection unit tests](../tests/detect.test.mjs) and [site and contract tests](../tests/site.test.mjs) through Vite, the [replay test](../tests/replay.test.mjs) and the [loop test](../tests/loop.test.mjs). Three files run at a time. The replay test seeds a shortcut and sets fixture modes through `sessionStorage` key `clicksaver-fixture-mode`: `delayed:<ms>`, `missing`, `disabled`, `duplicate` or `renamed` (Apply becomes **Run report**, for repair). Reports also has a **Search reports** box for text questions and a **Send report** button, counted in `document.body.dataset.sendCount`, for the risky-click handoff. The fixture counts submissions in `document.body.dataset.applyCount`. The loop test uses a temporary persisted profile for the restart check and covers Escape dismissal and focus restoration through DevTools focus plus a real key press. `npm run verify:package` repeats the loop against the extracted release archives. The in-page UI is a closed shadow root, so tests read and click it through DevTools DOM piercing with real mouse input.
 
 `npm run test:live` needs internet and is not part of `npm test`. It serves the built website with `vite preview`, downloads the ZIP through the page's button, checks the hash, installs the downloaded copy in a visible Chrome window, then learns and runs a task on Selenium's public web form and on Playwright's TodoMVC demo. Set `CLICKSAVER_HEADLESS=1` to hide the window. The sites are public automation practice pages; never point it at a site with real accounts.
+
+## Added in 1.0.0
+
+| File | Covers |
+| --- | --- |
+| `tests/shared.test.mjs` | Editing, schedules, lists, import and share codes, sync merge, time saved, licence calls against a fake server, policy |
+| `tests/engine.test.mjs` | Both kinds of repeat, limits, changing lists, missing steps, proposed controls, web components, frames, keys, two sites |
+| `tests/product.test.mjs` | Popup search, questions, rename, order, skip, pause, run over a list |
+| `tests/dashboard.test.mjs` | Offer, reminder, backup, share, settings, and every page without errors |
+| `tests/restart.test.mjs`, `tests/update.test.mjs` | Shortcuts survive a restart; open tabs keep working after an extension update |
+| `tests/web-pages.test.mjs` | Ten website pages at two widths under the real security headers, with links and practice tasks |
+
+Not automated: Chrome's own permission dialogs, a real notification appearing, sync between two real computers, and a purchase.

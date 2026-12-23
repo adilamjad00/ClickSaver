@@ -1,5 +1,18 @@
 # Replay and recovery
 
+**Current behaviour (1.0.0).** A control is found by role and name, then narrowed by stable ID, test ID and the label of its
+form, dialog or section. It must be the only match, visible and enabled. On top of the rules below:
+
+| Case | What happens |
+| --- | --- |
+| Exactly one similar control where the old one is missing | It is highlighted and the user decides. It is never clicked before that, and a risky button is never proposed for a harmless step |
+| Step set to skip or finish when missing | The run passes over it or ends as finished, and says so |
+| Repeat for every control | Works through them in order. If their number changes in an unexpected way the run stops |
+| Repeat while it is there | Runs again until the first control is gone or the round limit is reached |
+| Pasted list | One full run per line. A line that does not finish pauses the list until the user decides |
+| Risky button, form submit included | Highlighted and handed back |
+| Offers and reminders | Show a card or a notification. The user presses Run |
+
 Start only after the user presses Run. Check enabled origin, expected starting route, site permission, and availability of a top-level document. Allow one active run per tab. Sequence states are ready → running → completed, stopped, canceled, or interrupted. A stopped state ends automation. The user retains browser control.
 
 ## Resolve a target

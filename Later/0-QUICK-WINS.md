@@ -1,5 +1,25 @@
 # Level 0: quick wins
 
+## Status in 1.0.0
+
+| # | Status | Notes |
+| --- | --- | --- |
+| 0.1 | Built | Rename in the popup and dashboard. Clearing the name brings the automatic one back |
+| 0.2 | Built | Move up and down buttons, usable by keyboard |
+| 0.3 | Built | “Ran 14×, 2 h ago” |
+| 0.4 | Built | Three-dot illustration in the empty popup |
+| 0.5 | Built | Delete is immediate, with Undo |
+| 0.6 | Built | Badge shows waiting suggestions |
+| 0.7 | Built | Repeats 2–5, pause 5–30 seconds |
+| 0.8 | Built | Popup, dashboard and page card. Follows the system or a setting |
+| 0.9 | Built | Session only. Shortcuts still run while paused |
+| 0.10 | Built | Never for pages with a record ID in the address |
+| 0.11 | Built | Skip any step from the popup or the editor |
+| 0.12 | Built | Keys 1–9, shown beside each shortcut |
+| 0.13 | Built | Dark website. The film was recorded on 0.3.0 and shows the old popup |
+
+The original plan follows.
+
 Small, low-risk work. Each should take under a day and needs no new permission.
 
 | # | Item | Why | Notes |

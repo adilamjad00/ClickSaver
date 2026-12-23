@@ -1,5 +1,31 @@
 # Manual TODO
 
+## Release 1.0.0 · Launch steps for the owner, in order
+
+**Before publishing**
+
+- [ ] Install `release/clicksaver-1.0.0.zip` in your own Chrome (Load unpacked) and use it on a real site for a day. Allow Chrome's site prompt yourself: the automated tests grant it in settings.
+- [ ] Set one reminder a few minutes ahead and check that the notification appears and opens the right page.
+- [ ] If you have two computers, turn on Chrome sync on both and check that a shortcut arrives. Extension IDs differ between unpacked folders, so this works fully only from the store.
+- [ ] Read `web/privacy` and `web/terms`. They are written to match the code, and are not legal advice.
+- [ ] Choose a support address. Until then the site points to public GitHub issues.
+- [ ] Confirm the name ClickSaver is free to use, and add a licence file to the public repository if you want one.
+
+**Publish**
+
+- [ ] Commit, push and deploy the website. A push to `main` deploys it. Then press **Check for updates** in Settings.
+- [ ] Register a Chrome Web Store developer account and paste from [Store listing](Launch/STORE_LISTING.md). Upload the ZIP and the images.
+- [ ] After approval, point the website's download button at the store page and change the FAQ answer about the store.
+- [ ] Optional: the same ZIP on Edge Add-ons.
+- [ ] Record a new film. The current one shows the 0.3.0 popup.
+- [ ] Post from [Posts](Launch/POSTS.md).
+
+**Sell Pro, when you are ready**
+
+- [ ] Follow [Selling Pro](Launch/SELLING_PRO.md): Polar account, $9 product, sandbox purchase, live values, refund terms.
+
+The sections below are from the hackathon.
+
 Current work can continue through the fixture and automated Chrome checks. Owner actions below apply when the linked phase reaches them. See [Progress](PROGRESS.md) for engineering tasks.
 
 ## Phase 2 · Optional desktop permission check

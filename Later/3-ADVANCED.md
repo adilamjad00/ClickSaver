@@ -1,5 +1,23 @@
 # Level 3: advanced
 
+## Status in 1.0.0
+
+| # | Status | Notes |
+| --- | --- | --- |
+| 3.1 | Built | Both sites must be on |
+| 3.2 | Built in a smaller form | “If it is not there: skip or finish early”. No conditions on page content |
+| 3.3 | Built | Once for every matching control, or again while it is there |
+| 3.4 | Built | Same-origin frames and web components. Frames from another site are not supported |
+| 3.5 | Built | Proposed, used only after the user agrees |
+| 3.6 | Built | Named key combinations the page answers to |
+| 3.7 | Built without accounts | Share codes and files |
+| 3.8 | Built without a server | Chrome sync, within its size limits |
+| 3.9 | Not built | Needs a quality test set and a model many computers lack |
+| 3.10 | Not built | A different product |
+| 3.11 | Built | Allowed sites, sharing off, sync off. Tested in units, not with a real admin console |
+
+The original plan follows.
+
 Larger engine work. Each item needs a design note in Docs/DECISIONS.md before code.
 
 | # | Item | Idea | Hard parts |

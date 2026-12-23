@@ -1,5 +1,22 @@
 # Level 1: Pro features ($9 once, lifetime)
 
+## Status in 1.0.0
+
+| # | Status | Notes |
+| --- | --- | --- |
+| 1.1 | Built | Search lives in the popup, so it works on every tab |
+| 1.2 | Built | Measured from the three repeats. Shows nothing rather than a guess when there is no measurement |
+| 1.3 | Built | Backup file, share codes, preview before import |
+| 1.4 | Built | Up to 200 lines. Pauses on the first line that does not finish |
+| 1.5 | Built | Per shortcut for choices, per field for text |
+| 1.6 | Built | Notification only |
+| 1.7 | Built | Asks in the page card |
+| 1.8 | Built | Duplicate, pin a choice, merge |
+| 1.9 | Built | Folders and tags |
+| 1.10 | Owner | Needs a support address. GitHub issues until then |
+
+The original plan follows.
+
 The free version stays complete: detect, suggest, save, run, variables, repair and handoff. Pro adds speed and
 volume for people who live in admin panels. No Pro feature may weaken a privacy rule.
 

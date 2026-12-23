@@ -55,3 +55,35 @@ Owner request: make the product launch-ready and free for the event, with real-s
 | Distribution is a ZIP on the website with Load unpacked; no Chrome Web Store for now | Owner decision: free, no store fee before the event. Store listing is in [Later](../Later/2-LAUNCH-AND-GROWTH.md) |
 | Website is static (Vite) on Vercel with self-hosted fonts, a strict CSP and no forms or analytics | Nothing to secure or disclose beyond a static download. Payments come later |
 | Pro tier shown as "$9 once, lifetime", marked not on sale | Owner pricing decision; nothing is sold before payments and a license check exist |
+
+## Release 1.0.0 · December 23
+
+Owner request: turn the hackathon build into a product people would pay for, starting with everything in `Later/`.
+
+| Choice | Reason |
+| --- | --- |
+| Pro stays open until a payment account exists | A locked feature nobody can buy only loses users. The lock switches on from `billing.config.json` |
+| Polar for payments and licence keys | Sells worldwide as merchant of record, and its key check needs no secret and no server of ours |
+| A licence is checked once and never again | Offline use must not lock a paid feature |
+| Nothing that was free in 0.3.0 is Pro | The free loop has to stay complete |
+| Palette lives in the popup, not on the page | Works on every tab, including sites that are off, and needs no new permission |
+| Reminders and offers ask; they never run | Consent for every run |
+| A renamed control may be proposed, not used | Keeps “stop when unsure” while saving the user the search |
+| Repeats read controls, not table content | “Once for every Export button” needs no page content |
+| “If it is not there” replaces branching on page content | Covers the common case without reading the page |
+| Text in lists stays in memory; a restart ends the list | Resuming would need the rows on disk |
+| Only named key combinations are learned | A plain key could be typed text |
+| Chrome sync instead of our own cloud | No account and no server. Items that exceed Chrome's size limit are skipped and reported |
+| Share codes and files instead of team accounts | Works today with nothing hosted. Imports are previewed step by step |
+| Version check only when pressed | The extension must not phone home |
+| Counts in the browser badge, no usage counts sent | Opt-in telemetry needs a server and a policy. Left for the owner |
+
+### Left out on purpose
+
+| Item | Why |
+| --- | --- |
+| 3.9 On-device AI naming | Needs a quality test set and Chrome's built-in model, which is missing on many computers. Names from labels work |
+| 3.10 Desktop companion | A different product |
+| 2.11 Firefox port | Separate build, testing and store |
+| 2.6 Waitlist, 2.9 usage counts | Need a form provider or a server, and a privacy decision by the owner |
+| 1.10 Priority support | Needs a support address |

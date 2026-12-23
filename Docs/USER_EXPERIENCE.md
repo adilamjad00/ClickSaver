@@ -1,5 +1,10 @@
 # User experience
 
+**Current screens (1.0.0).** *Popup:* shortcuts for this page, search over all shortcuts, keys 1–9, questions, skip and rename,
+pause for an hour. *Card on the page:* suggestion, offer, progress, fix. *Dashboard:* Shortcuts with folders, tags and an
+editor, Time saved, Run over a list, Backup and share, Settings, Pro, Welcome. Light and dark follow the system or a setting.
+Delete happens at once with Undo. The text below is the original specification.
+
 ## Enable and learn
 
 The popup shows the current site and an Enable on this site action. Explain that ClickSaver observes eligible actions while the site is enabled, keeps a short on-device history to detect repeats, and saves a replayable shortcut only on request. Display site permission denial, unsupported pages, and learning state plainly. Disabling a site clears its pending observations and blocks runs until re-enabled. Saved shortcuts remain accessible for review and deletion.

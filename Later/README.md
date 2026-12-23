@@ -1,7 +1,7 @@
-# Later: everything after the hackathon
+# Later: the backlog and its status
 
-This folder holds ideas, features and work we plan **after** the Silicon Valley Buildathon. Nothing here is built
-in 0.3.0. Every item keeps the product rules: observations stay on device, typed values are never stored,
+Written before the Silicon Valley Buildathon, worked through in 1.0.0 (December 23, 2026). Each file starts with what is
+**built**, what is **ready for the owner**, and what is **not built**. Every item keeps the product rules: observations stay on device, typed values are never stored,
 risky clicks stay with the user, and replay stops when it is unsure.
 
 Files run from easiest to hardest:

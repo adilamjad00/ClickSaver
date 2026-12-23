@@ -1,5 +1,26 @@
 # Architecture
 
+## Current build · 1.0.0
+
+| Part | Files | Job |
+| --- | --- | --- |
+| Page script | `src/content/` | Notices actions, finds controls, performs one step at a time, draws the in-page card in a closed shadow root |
+| Service worker | `src/background/index.ts` | Checks every sender and message, owns site access, detection and offers |
+| Runs | `src/background/replay.ts`, `list-run.ts` | One run per tab, repeats, fallbacks, and a run over a pasted list |
+| Library | `src/background/shortcuts.ts` | Saved shortcuts, suggestions, remembered answers, undo, time saved |
+| Services | `src/background/reminders.ts`, `sync.ts`, `prefs.ts` | Alarms, Chrome sync, settings, licence and administrator policy |
+| Popup | `src/popup/` | This page's shortcuts, search over all of them, questions |
+| Dashboard | `src/app/`, `app.html` | Shortcuts, editor, time saved, lists, settings, backup, Pro, welcome |
+| Shared rules | `src/shared/` | Types, validation, matching, schedule, import and export, sync merge. No browser calls, so unit tests cover them |
+
+The page script registers for enabled hosts only. Chrome drops that registration on an extension update, so the worker
+registers it again and injects open tabs. The copy left from the old version notices it is cut off and stops listening.
+
+Pro checks live in the worker, not the interface. `billing.config.json` decides whether Pro is locked: with no
+organization and checkout link, everything is open.
+
+The sections below record the original design and phases.
+
 The proposed MV3 build has four boundaries. The isolated content script observes trusted user events, sanitizes them before messaging, owns DOM targeting and executes one authorized action at a time. The service worker validates senders, owns permissions and storage, detects candidates, and coordinates replay. React renders the popup plus injected prompt and progress UI. Shared TypeScript modules define schemas and pure matching logic.
 
 | Boundary | Ownership |

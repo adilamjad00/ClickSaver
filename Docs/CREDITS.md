@@ -12,7 +12,7 @@ The split is Adil's own estimate. Every change was reviewed and accepted by Adil
 
 ## Third-party software
 
-Versions are those installed for release 0.3.0. Only React, React DOM and Scheduler ship inside the extension archive. The others are build and test tools.
+Versions are those installed for release 0.3.0, unchanged in 1.0.0. React, React DOM, Scheduler and the two fonts below ship inside the extension archive. The others are build and test tools.
 
 | Package | Version | License | Use |
 | --- | --- | --- | --- |
@@ -36,7 +36,7 @@ The release ZIP writer, fixture server, in-page UI and website scripts are writt
 
 ## Assets
 
-The extension ships no fonts or images. Its icon (`assets/icon.svg`, rendered to `public/icons/` by `scripts/icons.mjs`) and the website's mark, illustrations and social image were drawn for this project. The website's visual style takes general inspiration from modern one-page product sites; no text, images or code were copied. The reporting fixture and its data are synthetic and were made for this project. Example domains on the website use reserved `example` names.
+The extension ships the Bricolage Grotesque and Geist fonts listed above, with their licences in `public/licenses/` (since 1.0.0; 0.3.0 shipped none). Its icon (`assets/icon.svg`, rendered to `public/icons/` by `scripts/icons.mjs`) and the website's mark, illustrations and social image were drawn for this project. The website's visual style takes general inspiration from modern one-page product sites; no text, images or code were copied. The reporting fixture and its data are synthetic and were made for this project. Example domains on the website use reserved `example` names.
 
 No code, templates or assets from before the build window were reused.
 

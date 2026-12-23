@@ -15,7 +15,8 @@ The [original case study](../ClickSaver%20Case%20Study.md) supplies the product 
 | Coverage, user research, and release gates | [Testing](TESTING.md) · [Tester kit](TESTER_KIT.md) |
 | Event, judging, demo, submission, and credits | [Buildathon](BUILDATHON.md) · [Demo script](DEMO.md) · [Credits](CREDITS.md) |
 | Install and try the release build | [Reviewer instructions](REVIEWER.md) |
-| Post-event launch and validation | [Roadmap](ROADMAP.md) · [Later backlog](../Later/README.md) |
+| Store listing, launch posts, selling Pro | [Launch kit](../Launch/README.md) |
+| Backlog status and validation | [Later](../Later/README.md) · [Roadmap](ROADMAP.md) |
 | The website and how it serves the ZIP | [web/](../web/) · [Development](DEVELOPMENT.md#website) |
 | Tradeoffs, risks, and open questions | [Decisions](DECISIONS.md) |
 | Claude Code and Codex project workflows | [Agent tooling](AGENT_TOOLING.md) |
