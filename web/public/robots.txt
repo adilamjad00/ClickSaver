@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /practice/
+
+Sitemap: https://clicksaver123xyz.vercel.app/sitemap.xml

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reports: ClickSaver practice site</title>
+  <meta name="description" content="Practice task with made-up data.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script type="module" src="/src/practice.js"></script>
+</head>
+<body class="practice">
+  <div class="coach"><div><p>Set Date range, set Queue, press Apply filters, then go back to the desk. That is one round.</p><span class="rounds"><span data-round-label>Round 1 of 3</span> <i></i><i></i><i></i></span></div></div>
+  <main class="desk">
+    <header><h1>Reports</h1><a id="back-to-desk" href="/practice/">Back to the desk</a></header>
+    <form class="panel" id="report-filters">
+      <div class="controls">
+        <label>Date range <select id="date-range"><option value="all">All time</option><option value="30">Last 30 days</option><option value="7">Last 7 days</option></select></label>
+        <label>Queue <select id="queue"><option value="all">All queues</option><option>Billing</option><option>Support</option><option>Sales</option></select></label>
+        <button class="btn btn-dark" id="apply-filters" type="submit">Apply filters</button>
+      </div>
+    </form>
+    <section class="panel"><table><thead><tr><th>Report</th><th>Queue</th><th>Days ago</th></tr></thead><tbody id="report-rows"></tbody></table><output id="summary"></output></section>
+  </main>
+</body>
+</html>

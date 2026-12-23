@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invoices: ClickSaver practice site</title>
+  <meta name="description" content="Practice task with made-up data.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script type="module" src="/src/practice.js"></script>
+</head>
+<body class="practice">
+  <div class="coach"><div><p>Set Status to Unpaid, press Export on the first row, press Next page, then go back to the desk. That is one round.</p><span class="rounds"><span data-round-label>Round 1 of 3</span> <i></i><i></i><i></i></span></div></div>
+  <main class="desk">
+    <header><h1>Invoices</h1><a href="/practice/">Back to the desk</a></header>
+    <section class="panel">
+      <div class="controls"><label>Status <select id="status"><option>All</option><option>Unpaid</option><option>Paid</option></select></label></div>
+      <table><thead><tr><th>Invoice</th><th>Customer</th><th>Status</th><th></th></tr></thead><tbody id="invoice-rows"></tbody></table>
+      <output id="exported">Nothing exported yet.</output>
+      <button class="btn btn-light" id="next-page" type="button">Next page</button>
+    </section>
+    <section class="panel"><h2>After you save it</h2><p>Open the shortcut in the dashboard and turn on “Repeat some of the steps”. Pick the Export step and “Once for every control with the same label”.</p></section>
+  </main>
+</body>
+</html>

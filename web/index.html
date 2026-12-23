@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ClickSaver: do it three times, then never again</title>
   <meta name="description" content="ClickSaver is a free Chrome extension that notices the clicks you keep repeating and turns them into a one-click shortcut. On your device, no account.">
-  <meta name="theme-color" content="#111311">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121411" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="ClickSaver: do it three times, then never again">
   <meta property="og:description" content="A Chrome extension that notices repeated clicks and turns them into a one-click shortcut. Free, on-device, no account.">
   <meta property="og:type" content="website">
@@ -19,23 +21,7 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="nav" id="nav">
-    <div class="nav-inner">
-      <a class="brand" href="#top" aria-label="ClickSaver home">
-        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#111311"/><path d="M11 8.5l11 6.2-4.9 1.4 2.9 5.3-2.4 1.3-2.9-5.3-3.7 3.5z" fill="#d4ff3f"/><circle cx="23.5" cy="23.5" r="1.6" fill="#d4ff3f"/><circle cx="19" cy="25.2" r="1.3" fill="#d4ff3f" opacity=".7"/><circle cx="25.2" cy="19" r="1.3" fill="#d4ff3f" opacity=".7"/></svg>
-        <span>ClickSaver</span>
-      </a>
-      <nav class="nav-links" aria-label="Sections">
-        <a href="#film">Demo</a>
-        <a href="#how">How it works</a>
-        <a href="#features">Features</a>
-        <a href="#privacy">Privacy</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#faq">FAQ</a>
-      </nav>
-      <a class="btn btn-dark btn-sm" href="#install">Get it free</a>
-    </div>
-  </header>
+  <!-- site:nav -->
 
   <main id="main">
     <!-- Hero -->
@@ -44,7 +30,7 @@
       <div class="wrap hero-copy">
         <p class="pill-note reveal-load" style="--d:0">
           <span class="dot-live" aria-hidden="true"></span>
-          Free Chrome extension · <span data-version>v0.3.0</span>
+          Free Chrome extension · <span data-version>v1.0.0</span>
         </p>
         <h1 class="display reveal-load" style="--d:1">
           <span class="line">Do it
@@ -56,7 +42,7 @@
         </h1>
         <p class="lede reveal-load" style="--d:2">
           ClickSaver quietly notices the clicks you keep repeating in Chrome. On the third time, it offers to
-          turn them into a shortcut you run with one click. Nothing leaves your browser.
+          turn them into a shortcut you run with one click. It all stays on your computer.
         </p>
         <div class="cta-row reveal-load" style="--d:3">
           <a class="btn btn-dark btn-lg" href="#install" data-download-cta>
@@ -65,7 +51,7 @@
           </a>
           <a class="btn btn-light btn-lg" href="#film">Watch the 1-min demo</a>
         </div>
-        <p class="fine reveal-load" style="--d:4">Free forever for the core · No account · No Web Store needed</p>
+        <p class="fine reveal-load" style="--d:4">Free core · No account · Pro features open during early access</p>
       </div>
 
       <!-- Animated product demo -->
@@ -155,7 +141,7 @@
     <section class="stats wrap" aria-label="ClickSaver in numbers">
       <div class="stat reveal"><strong>3</strong><span>repeats to learn a task</span></div>
       <div class="stat reveal"><strong>1</strong><span>click to replay it</span></div>
-      <div class="stat reveal"><strong>0</strong><span>bytes sent to a server</span></div>
+      <div class="stat reveal"><strong>0</strong><span>trackers or analytics</span></div>
       <div class="stat reveal"><strong>0</strong><span>accounts to create</span></div>
     </section>
 
@@ -168,8 +154,38 @@
           <video controls playsinline preload="none" width="1920" height="1080" poster="/video/clicksaver-demo-poster.jpg" aria-label="ClickSaver demo, 60 seconds, with narration and music">
             <source src="/video/clicksaver-demo.mp4" type="video/mp4">
           </video>
-          <figcaption>Recorded in Chrome on a demo site with synthetic data. Music: Sascha Ende, ende.app (CC BY 4.0).</figcaption>
+          <figcaption>Recorded in Chrome with version 0.3.0, on a demo site with synthetic data. Music: Sascha Ende, ende.app (CC BY 4.0).</figcaption>
         </figure>
+      </div>
+    </section>
+
+    <!-- Product tour -->
+    <section class="section" id="tour">
+      <div class="wrap">
+        <h2 class="title reveal">It starts with one shortcut.<br><span class="muted">It grows into your whole routine.</span></h2>
+        <div class="tour">
+          <article class="tour-row reveal">
+            <div>
+              <h3>See what you got back</h3>
+              <p>ClickSaver times how long a task takes you by hand while it learns. Every finished run is compared with that, so the total is measured, not guessed.</p>
+            </div>
+            <picture><source srcset="/shots/dark-saved.webp" media="(prefers-color-scheme: dark)"><img src="/shots/light-saved.webp" width="1280" height="800" loading="lazy" alt="Time saved page: one hour fifteen minutes this month, with a bar for each day."></picture>
+          </article>
+          <article class="tour-row flip reveal">
+            <div>
+              <h3>Forty orders, one paste</h3>
+              <p>Copy a column from your spreadsheet. ClickSaver checks every line first, then runs the shortcut once for each. If a line does not finish, it pauses there and waits for you.</p>
+            </div>
+            <picture><source srcset="/shots/dark-lists.webp" media="(prefers-color-scheme: dark)"><img src="/shots/light-lists.webp" width="1280" height="800" loading="lazy" alt="Run over a list page: four order numbers checked and ready to run."></picture>
+          </article>
+          <article class="tour-row reveal">
+            <div>
+              <h3>Every step, yours to change</h3>
+              <p>Leave a step out, pin an answer, repeat “Next page” until there is none, or work through “Export” on every row. No code and no flowchart.</p>
+            </div>
+            <picture><source srcset="/shots/dark-shortcuts.webp" media="(prefers-color-scheme: dark)"><img src="/shots/light-shortcuts.webp" width="1280" height="800" loading="lazy" alt="Shortcut editor with the steps of a weekly support report."></picture>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -229,7 +245,7 @@
 
           <article class="tile reveal">
             <h3>Asks what changes</h3>
-            <p>Picked a different queue each time? That step becomes a question. Typed a search? It asks every run and never stores what you type.</p>
+            <p>Picked a different queue each time? That step becomes a question. Typed a search? It asks on every run, unless you tell it to remember that field.</p>
             <div class="art-ask" aria-hidden="true">
               <span class="ask-label">Queue</span>
               <span class="ask-chips"><span class="on">Support</span><span>Operations</span><span>Billing</span></span>
@@ -240,7 +256,7 @@
 
           <article class="tile reveal">
             <h3>Fix in one click</h3>
-            <p>If a site renames a button, the run stops instead of guessing. Press <em>Fix this step</em>, point at the new button, and keep going.</p>
+            <p>If a site renames a button, the run stops and points at the likely new one. Agree, or press <em>Fix this step</em> and show it the right one.</p>
             <div class="art-fix" aria-hidden="true">
               <span class="fix-old">Apply filters</span>
               <svg viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
@@ -267,10 +283,25 @@
             </div>
           </article>
 
-          <article class="tile reveal">
-            <h3>Keyboard first</h3>
-            <p>Open ClickSaver from anywhere and run your top shortcut without touching the mouse.</p>
+          <article class="tile tile-wide reveal">
+            <div class="tile-copy">
+              <h3>Find it, run it, from any tab</h3>
+              <p>Open ClickSaver, type a few letters and press Enter. It opens the right page and runs. Keys 1 to 9 run your top shortcuts.</p>
+            </div>
             <div class="art-keys" aria-hidden="true"><kbd>Alt</kbd><span>+</span><kbd>Shift</kbd><span>+</span><kbd>K</kbd></div>
+          </article>
+          <article class="tile reveal">
+            <h3>A nudge on Monday at nine</h3>
+            <p>Set a reminder, or let a small card ask when you open the start page. Neither ever runs anything by itself.</p>
+            <div class="art-days" aria-hidden="true"><span class="on">Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><b>9:00</b></div>
+          </article>
+
+          <article class="tile tile-wide tile-full reveal">
+            <div class="tile-copy">
+              <h3>From your helpdesk to your CRM</h3>
+              <p>A task that crosses two sites is learned as one shortcut, as long as you turned ClickSaver on for both. It also works inside embedded frames and web components.</p>
+            </div>
+            <div class="art-hop" aria-hidden="true"><span>helpdesk.example</span><svg viewBox="0 0 24 24"><path d="M12 5v14m-5-5 5 5 5-5"/></svg><span>crm.example</span></div>
           </article>
         </div>
       </div>
@@ -294,14 +325,14 @@
           <div class="ledger-col reveal">
             <h3><span class="badge" aria-hidden="true">✕</span> Never kept</h3>
             <ul>
-              <li>Anything you type: searches, notes, messages</li>
+              <li>What you type: searches, notes, messages. You can choose to have a single field remembered</li>
               <li>Passwords, card numbers, one-time codes, files</li>
               <li>Emails, phone numbers or long numbers in labels</li>
               <li>Query strings, record IDs, page content</li>
             </ul>
           </div>
         </div>
-        <p class="privacy-foot reveal">No server. No analytics. No account. Recent activity is held in session memory for 30 minutes at most and cleared when Chrome closes.</p>
+        <p class="privacy-foot reveal">No server. No analytics. No account. Recent activity is held in session memory for 30 minutes at most and cleared when Chrome closes. <a href="/privacy/">Read the full privacy policy</a>.</p>
       </div>
     </section>
 
@@ -311,10 +342,10 @@
         <div class="install-copy">
           <p class="eyebrow reveal">Install</p>
           <h2 class="title reveal">Running in<br><span class="muted">about a minute.</span></h2>
-          <p class="body reveal">ClickSaver installs straight from this page. No store account, no sign-up. Built for Chrome on desktop and tested on Chrome 158.</p>
-          <a class="btn btn-dark btn-lg reveal" data-download href="/downloads/clicksaver-0.3.0.zip" download>
+          <p class="body reveal">ClickSaver installs straight from this page. No store account, no sign-up. Built for Chrome on desktop.</p>
+          <a class="btn btn-dark btn-lg reveal" data-download href="/downloads/clicksaver-1.0.0.zip" download>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
-            <span>Download <span data-version>v0.3.0</span> <span class="size" data-size></span></span>
+            <span>Download <span data-version>v1.0.0</span> <span class="size" data-size></span></span>
           </a>
           <p class="checksum reveal" data-checksum-row hidden>SHA-256 <code data-checksum></code></p>
         </div>
@@ -322,7 +353,7 @@
           <li class="reveal"><span>1</span><div><strong>Unzip the download</strong><p>Right-click the ZIP and choose <em>Extract all</em>. Keep the folder somewhere permanent.</p></div></li>
           <li class="reveal"><span>2</span><div><strong>Open Chrome's extensions page</strong><p>Paste this in the address bar: <button class="copy" type="button" data-copy="chrome://extensions">chrome://extensions <span data-copy-label>Copy</span></button></p></div></li>
           <li class="reveal"><span>3</span><div><strong>Turn on Developer mode</strong><p>The switch is at the top right of the page.</p></div></li>
-          <li class="reveal"><span>4</span><div><strong>Load unpacked, pick the folder</strong><p>Then pin ClickSaver from the puzzle-piece menu and press <em>Enable on this site</em> where you work.</p></div></li>
+          <li class="reveal"><span>4</span><div><strong>Load unpacked, pick the folder</strong><p>A welcome page opens. Try it on the <a href="/practice/">practice site</a>, then press <em>Enable on this site</em> where you work.</p></div></li>
         </ol>
       </div>
     </section>
@@ -336,29 +367,31 @@
           <article class="plan reveal">
             <h3>ClickSaver</h3>
             <p class="price"><strong>$0</strong><span>free</span></p>
-            <p class="plan-note">Everything on this page, on every site you turn on.</p>
+            <p class="plan-note">The whole learn, save and run loop. It stays free.</p>
             <ul>
-              <li>Automatic shortcuts after three repeats</li>
+              <li>Automatic shortcuts on every site you turn on</li>
               <li>Questions for steps that change</li>
-              <li>One-click repair</li>
+              <li>One-click repair when a site changes</li>
               <li>Risky clicks handed back to you</li>
-              <li>Alt + Shift + K</li>
+              <li>Rename, reorder, leave out steps</li>
+              <li>Time-saved dashboard and backup file</li>
             </ul>
             <a class="btn btn-dark btn-block" href="#install">Download free</a>
           </article>
-          <article class="plan plan-pro reveal">
-            <span class="plan-tag">Coming soon</span>
+          <article class="plan plan-pro reveal" data-pro>
+            <span class="plan-tag" data-pro-tag>Early access</span>
             <h3>ClickSaver Pro</h3>
-            <p class="price"><strong>$9</strong><span>once · lifetime</span></p>
-            <p class="plan-note">For people who live in admin panels. No subscription.</p>
+            <p class="price"><strong>$9</strong><span>once, for life</span></p>
+            <p class="plan-note" data-pro-note>Open to everyone during early access. No card, no key.</p>
             <ul>
-              <li>Instant-run palette for every shortcut</li>
-              <li>Time-saved dashboard</li>
-              <li>Export and import shortcuts</li>
-              <li>Run a shortcut over a list of rows</li>
-              <li>All future Pro updates</li>
+              <li>Search and run from any tab</li>
+              <li>Run a shortcut over a pasted list</li>
+              <li>Repeat steps, and choose what happens when one is missing</li>
+              <li>Reminders, offers and remembered answers</li>
+              <li>Import, share codes and Chrome sync</li>
+              <li>Folders, tags, duplicate and merge</li>
             </ul>
-            <span class="btn btn-lime btn-block is-disabled" aria-disabled="true">Not on sale yet</span>
+            <a class="btn btn-lime btn-block" href="#install" data-pro-button>Get it with the free download</a>
           </article>
         </div>
       </div>
@@ -372,13 +405,13 @@
           <h2 class="title reveal">Questions,<br><span class="muted">answered.</span></h2>
         </div>
         <div class="faq">
-          <details class="reveal"><summary>Is it really free?</summary><p>Yes. Everything described above is free. A one-time $9 Pro upgrade with extra tools is planned; it isn't on sale yet, and the free features stay free.</p></details>
+          <details class="reveal"><summary>Is it really free?</summary><p>Yes. Learning, saving, running and repairing shortcuts is free and stays free. Pro features are open to everyone during early access. Later, Pro will cost $9 once, and anything you set up before then keeps working.</p></details>
           <details class="reveal"><summary>Why isn't it on the Chrome Web Store?</summary><p>Not yet. Installing from the ZIP gives you the exact same build. Chrome may show a reminder that a developer-mode extension is installed; that is expected for this install method.</p></details>
-          <details class="reveal"><summary>What exactly does it remember?</summary><p>The names of the controls you used, dropdown choices, and page shapes with IDs removed. Never anything you type, never passwords or card fields, never query strings. See the privacy section above.</p></details>
+          <details class="reveal"><summary>What exactly does it remember?</summary><p>The names of the controls you used, dropdown choices, and page shapes with IDs removed. Never passwords or card fields, never query strings. What you type is not stored either, unless you turn on “remember” for one field of one shortcut.</p></details>
           <details class="reveal"><summary>Will it click “Pay” or “Delete” for me?</summary><p>No. Steps that look like they pay, buy, send, delete, remove or publish are highlighted and the run stops so you can decide.</p></details>
-          <details class="reveal"><summary>What happens when a site changes?</summary><p>The run stops at the step it can't find and tells you which one. Press <em>Fix this step</em>, point at the new button, and the shortcut is updated and continues.</p></details>
-          <details class="reveal"><summary>Which sites does it work on?</summary><p>Ordinary web pages you turn it on for, for tasks that stay on one site. Chrome's own pages and the Web Store are off-limits to every extension.</p></details>
-          <details class="reveal"><summary>Does it work in Edge, Brave or Arc?</summary><p>It's built and tested on Chrome for desktop. Other Chromium browsers support "Load unpacked" too, but we haven't tested them yet.</p></details>
+          <details class="reveal"><summary>What happens when a site changes?</summary><p>The run stops at the step it can't find and tells you which one. If one button looks like the renamed one, ClickSaver points it out and asks. Otherwise press <em>Fix this step</em>, point at the new button, and the run continues.</p></details>
+          <details class="reveal"><summary>Which sites does it work on?</summary><p>Ordinary web pages you turn it on for, including tasks that move between two of them. Apps that draw everything on a canvas, such as online spreadsheets and design tools, are not readable to it. Chrome's own pages and the Web Store are off-limits to every extension.</p></details>
+          <details class="reveal"><summary>Does it work in Edge, Brave or Arc?</summary><p>It's built for Chrome on desktop. Every automated browser check also passes on Microsoft Edge. Brave and Arc use the same extension system, but have not been tested.</p></details>
         </div>
       </div>
     </section>
@@ -392,20 +425,6 @@
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <a class="brand" href="#top">
-        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#111311"/><path d="M11 8.5l11 6.2-4.9 1.4 2.9 5.3-2.4 1.3-2.9-5.3-3.7 3.5z" fill="#d4ff3f"/><circle cx="23.5" cy="23.5" r="1.6" fill="#d4ff3f"/><circle cx="19" cy="25.2" r="1.3" fill="#d4ff3f" opacity=".7"/><circle cx="25.2" cy="19" r="1.3" fill="#d4ff3f" opacity=".7"/></svg>
-        <span>ClickSaver</span>
-      </a>
-      <nav aria-label="Footer">
-        <a href="#how">How it works</a>
-        <a href="#privacy">Privacy</a>
-        <a href="#install">Install</a>
-        <a href="#faq">FAQ</a>
-      </nav>
-      <p>Built for the Silicon Valley Buildathon. On-device, no tracking.</p>
-    </div>
-  </footer>
+  <!-- site:footer -->
 </body>
 </html>

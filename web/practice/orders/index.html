@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orders: ClickSaver practice site</title>
+  <meta name="description" content="Practice task with made-up data.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script type="module" src="/src/practice.js"></script>
+</head>
+<body class="practice">
+  <div class="coach"><div><p>Type A-1041, press Look up, press Mark as checked, then wait eight seconds. That is one round. Use A-1042 and A-1043 for the next two.</p><span class="rounds"><span data-round-label>Round 1 of 3</span> <i></i><i></i><i></i></span></div></div>
+  <main class="desk">
+    <header><h1>Orders</h1><a href="/practice/">Back to the desk</a></header>
+    <section class="panel">
+      <div class="controls">
+        <label>Order number <input id="order-number" type="text" autocomplete="off"></label>
+        <button class="btn btn-dark" id="look-up" type="button">Look up</button>
+        <button class="btn btn-light" id="mark-checked" type="button" disabled>Mark as checked</button>
+      </div>
+      <output id="order-result"></output>
+    </section>
+    <section class="panel"><h2>Checked today</h2><p id="checked">Nothing yet.</p><p>Saved the shortcut? Open Run over a list in the dashboard and paste A-1044 to A-1050, one per line.</p></section>
+  </main>
+</body>
+</html>

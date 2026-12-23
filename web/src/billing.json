@@ -1,0 +1,7 @@
+{
+  "provider": "polar",
+  "api": "https://api.polar.sh",
+  "organizationId": "",
+  "checkoutUrl": "",
+  "price": "$9"
+}

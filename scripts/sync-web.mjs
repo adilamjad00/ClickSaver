@@ -1,5 +1,6 @@
 // Copies the packaged extension into the website so the download button always serves the release build.
-// Run `npm run package` first. Writes web/public/downloads/ and web/src/release.json.
+// Run `npm run package` first. Writes web/public/downloads/, web/public/version.json,
+// web/src/release.json and web/src/billing.json.
 import { copyFile, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
@@ -19,4 +20,7 @@ for (const name of await readdir(downloads)) {
 await copyFile(join(root, 'release', file), join(downloads, file));
 const site = { version: info.version, buildId: info.buildId, file, bytes: entry.bytes, sha256: entry.sha256 };
 await writeFile(join(root, 'web', 'src', 'release.json'), `${JSON.stringify(site, null, 2)}\n`);
+// The extension's "Check for updates" button reads this file.
+await writeFile(join(root, 'web', 'public', 'version.json'), `${JSON.stringify({ version: info.version })}\n`);
+await copyFile(join(root, 'billing.config.json'), join(root, 'web', 'src', 'billing.json'));
 console.log(`web: serving ${file} (${info.buildId})`);
