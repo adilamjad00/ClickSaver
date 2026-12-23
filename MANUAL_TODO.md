@@ -13,7 +13,7 @@
 
 **Publish**
 
-- [ ] Commit, push and deploy the website. A push to `main` deploys it. Then press **Check for updates** in Settings.
+- [x] Commit, push and deploy the website. Done December 23 at the owner's request, and checked on the live address. A push to `main` deploys it.
 - [ ] Register a Chrome Web Store developer account and paste from [Store listing](Launch/STORE_LISTING.md). Upload the ZIP and the images.
 - [ ] After approval, point the website's download button at the store page and change the FAQ answer about the store.
 - [ ] Optional: the same ZIP on Edge Add-ons.

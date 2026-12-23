@@ -1,8 +1,8 @@
 # ClickSaver progress
 
-Updated December 23, 2026 in Lahore. Current build: `1.0.0+366c2000d524`, not yet published. See the [implementation plan](IMPLEMENTATION_PLAN.md) for phase exit criteria and [Manual TODO](MANUAL_TODO.md) for owner actions.
+Updated December 23, 2026 in Lahore. Current build: `1.0.0+366c2000d524`, live on the website. See the [implementation plan](IMPLEMENTATION_PLAN.md) for phase exit criteria and [Manual TODO](MANUAL_TODO.md) for owner actions.
 
-## Release 1.0.0 · Product release · Built and tested, not published
+## Release 1.0.0 · Product release · Live on the website
 
 Owner request, December 23: turn the hackathon build into a product, starting with everything in `Later/`. What was built, left to
 the owner or not built is listed item by item in [Later](Later/README.md). Choices are in [Decisions](Docs/DECISIONS.md#release-100--december-23).
@@ -13,7 +13,7 @@ the owner or not built is listed item by item in [Later](Later/README.md). Choic
 - [x] Backup, share codes, Chrome sync, administrator policy, licence activation (locked off until a shop is configured).
 - [x] Ten-page website with privacy, terms, changelog, support, recipes and a practice site.
 - [x] Store listing, launch posts, store images, guide to selling Pro.
-- [ ] Owner steps in [Manual TODO](MANUAL_TODO.md): own check, deploy, store, payments.
+- [ ] Owner steps in [Manual TODO](MANUAL_TODO.md): own check, store, payments.
 
 Evidence · December 23, `1.0.0+366c2000d524`, Chrome 158.0.8127.108, Node 22.24.0.
 
@@ -25,6 +25,7 @@ Evidence · December 23, `1.0.0+366c2000d524`, Chrome 158.0.8127.108, Node 22.24
 | Release archive in a clean profile | Pass. The ZIP hash matches `RELEASE.json`, and rebuilding gives the same build ID |
 | Website, ten pages at two widths under the production headers | Pass. The served ZIP is the release ZIP |
 | Live: download from the website, then two public practice sites | Pass, three runs in a row (Selenium web form, Playwright TodoMVC) |
+| Production, <https://clicksaver123xyz.vercel.app>, after the push to `main` | Pages, security headers and film respond. The downloaded ZIP has the release hash. Installed in a clean profile, it learned, saved and ran the practice report (5 of 5), and **Check for updates** found the latest version. No page errors |
 
 Found and fixed while testing:
 
